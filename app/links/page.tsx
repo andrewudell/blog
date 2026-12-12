@@ -1,4 +1,3 @@
-import HyperCardNav from '@/components/HyperCardNav';
 import HyperCardButton from '@/components/HyperCardButton';
 import HyperCardField from '@/components/HyperCardField';
 
@@ -17,7 +16,6 @@ export default function LinksPage() {
 
   return (
     <>
-      <HyperCardNav />
       <main>
         <h1 className="text-3xl font-bold mb-6">Links</h1>
 

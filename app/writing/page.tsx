@@ -1,6 +1,5 @@
 import { getSortedPostsMetadata } from '@/lib/posts';
 import PostCard from '@/components/PostCard';
-import HyperCardNav from '@/components/HyperCardNav';
 
 export const metadata = {
   title: 'Writing | Andrew Udell',
@@ -12,7 +11,6 @@ export default function WritingPage() {
 
   return (
     <>
-      <HyperCardNav />
       <main>
         <h1 className="text-3xl font-bold mb-2">Writing</h1>
         <hr className="border-t-2 border-black mb-6" />

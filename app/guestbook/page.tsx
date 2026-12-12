@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import HyperCardNav from '@/components/HyperCardNav';
 import HyperCardField from '@/components/HyperCardField';
 
 interface GuestbookEntry {
@@ -29,11 +28,13 @@ export default function GuestbookPage() {
     try {
       const response = await fetch('/api/guestbook');
       const data = await response.json();
-      if (data.entries) {
+      if (!response.ok) {
+        setError('The guestbook is unavailable right now. Please try again later.');
+      } else if (data.entries) {
         setEntries(data.entries);
       }
-    } catch (err) {
-      console.error('Error fetching entries:', err);
+    } catch {
+      setError('Could not load guestbook entries.');
     } finally {
       setLoading(false);
     }
@@ -75,7 +76,6 @@ export default function GuestbookPage() {
 
   return (
     <>
-      <HyperCardNav />
       <main>
         <h1 className="text-3xl font-bold mb-2">Guestbook</h1>
         <hr className="border-t-2 border-black mb-6" />
@@ -88,8 +88,8 @@ export default function GuestbookPage() {
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
-              <label className="block text-sm font-bold mb-1">Name:</label>
-              <input
+              <label htmlFor="name" className="block text-sm font-bold mb-1">Name:</label>
+              <input id="name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -97,24 +97,18 @@ export default function GuestbookPage() {
                 maxLength={50}
                 className="w-full border-2 border-gray-400 p-2 text-sm"
                 placeholder="Your name"
-                style={{
-                  boxShadow: 'inset 2px 2px 0px #888888, inset -1px -1px 0px #FFFFFF'
-                }}
               />
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-1">Message:</label>
-              <textarea
+              <label htmlFor="message" className="block text-sm font-bold mb-1">Message:</label>
+              <textarea id="message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 required
                 maxLength={500}
                 className="w-full border-2 border-gray-400 p-2 text-sm h-24 resize-none"
                 placeholder="Leave your message here..."
-                style={{
-                  boxShadow: 'inset 2px 2px 0px #888888, inset -1px -1px 0px #FFFFFF'
-                }}
               />
             </div>
 

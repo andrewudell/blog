@@ -2,8 +2,7 @@ import { notFound } from 'next/navigation';
 import { getAllPosts, getPostBySlug } from '@/lib/posts';
 import { markdownToHtml } from '@/lib/markdown';
 import PostContent from '@/components/PostContent';
-import HyperCardNav from '@/components/HyperCardNav';
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 
 export async function generateStaticParams() {
   const posts = getAllPosts();
@@ -45,11 +44,10 @@ export default async function PostPage({
   }
 
   const contentHtml = await markdownToHtml(post.content);
-  const formattedDate = format(new Date(post.date), 'MMMM d, yyyy');
+  const formattedDate = format(parseISO(post.date), 'MMMM d, yyyy');
 
   return (
     <>
-      <HyperCardNav />
       <article>
         <header className="mb-6">
           <h1 className="text-3xl font-bold mb-2">

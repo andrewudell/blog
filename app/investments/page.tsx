@@ -1,4 +1,3 @@
-import HyperCardNav from '@/components/HyperCardNav';
 import HyperCardField from '@/components/HyperCardField';
 
 export const metadata = {
@@ -36,7 +35,6 @@ export default function InvestmentsPage() {
 
   return (
     <>
-      <HyperCardNav />
       <main>
         <h1 className="text-3xl font-bold mb-6">Angel Investments</h1>
 

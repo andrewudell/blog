@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 62" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="paper" x2=".3" y2="1">
+      <stop stop-color="#ffdc9d"/><stop offset=".18" stop-color="#ffe5ad"/><stop offset="1" stop-color="#ffd08b"/>
+    </linearGradient>
+    <linearGradient id="edges" x2="0" y2="1">
+      <stop stop-color="#ffdfa0"/><stop offset=".42" stop-color="#dda363"/><stop offset="1" stop-color="#974818"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#76390c"/><stop offset=".35" stop-color="#ffdd87"/><stop offset=".68" stop-color="#c7822a"/><stop offset="1" stop-color="#783207"/>
+    </linearGradient>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#73553c"/><stop offset=".32" stop-color="#fff1c7"/><stop offset=".63" stop-color="#cd9d76"/><stop offset="1" stop-color="#653819"/>
+    </linearGradient>
+    <pattern id="loops" width="9" height="12" patternUnits="userSpaceOnUse">
+      <ellipse cx="4" cy="8.4" rx="2" ry="1.15" fill="#7f3e19"/>
+      <path d="M4 8Q1 4 5 2Q8 1 8 5" stroke="url(#brass)" stroke-width="1.55" fill="none"/>
+    </pattern>
+    <filter id="blur" x="-20%" y="-80%" width="140%" height="260%"><feGaussianBlur stdDeviation="1.45"/></filter>
+  </defs>
+  <path fill="#77310c" d="M1 52L117 9L116 58Q116 61 113 61H4Q1 61 1 58Z"/>
+  <path fill="url(#edges)" d="M1 52L21 7H118L116 57Q116 60 113 60H4Q1 60 1 57Z"/>
+  <path fill="none" stroke="#b56826" opacity=".5" d="M3 56H114M3 58H114"/>
+  <path fill="url(#paper)" stroke="#ffc67c" stroke-width=".6" d="M21 5H116Q119 5 118 8L115 51Q115 54 113 54H3Q0 54 2 51Z"/>
+  <path d="M21 5L2 51Q1 54 4 54H113" stroke="#fff1bc" stroke-width="1.35" fill="none"/>
+  <path fill="url(#loops)" d="M26 0H114V11H26Z"/>
+  <g transform="translate(32 20) skewX(-14) scale(1 .8)" fill="#82502a">
+    <text font-family="Georgia,serif" font-weight="bold" font-style="italic" font-size="10.2">Blog posts</text>
+  </g>
+  <g stroke="#9d7550" stroke-width=".74" fill="none" opacity=".72">
+    <ellipse cx="25" cy="27" rx="2.65" ry="1.65"/>
+    <ellipse cx="22" cy="35" rx="2.8" ry="1.8"/>
+    <ellipse cx="19" cy="44" rx="3.05" ry="1.9"/>
+    <path d="M32 27H90M29 35H87M26 44H84" opacity=".56"/>
+  </g>
+  <g transform="translate(57 48) rotate(-30)">
+    <path d="M-1 2L9 0H60V7H8Z" fill="#7e3003" opacity=".65" filter="url(#blur)"/>
+    <path d="M0 0L10-3.5V3.5Z" fill="#d99451"/>
+    <path d="M0 0L9-3.5V-.7Z" fill="#ffe1a2"/>
+    <path d="M0 0L3.6-1.3V1.3Z" fill="#352821"/>
+    <path d="M9-3.5H49V3.5H9L8 1.5L9-.5L8-2Z" fill="#f69809"/>
+    <path d="M9-3.5H49V-1H8Z" fill="#ffcd38"/>
+    <path d="M9 3.5H49V1H8Z" fill="#bd5506"/>
+    <path d="M53-3.4H58Q60-3.4 60-1V1Q60 3.4 58 3.4H53Z" fill="#cb4831"/>
+    <path d="M54-2.35H59" stroke="#ff9d73" stroke-width="1.25"/>
+    <rect x="48" y="-3.7" width="6.5" height="7.4" rx=".6" fill="url(#metal)"/>
+    <path stroke="#693c1a" stroke-width=".65" d="M49-3.5V3.5M53.5-3.5V3.5"/>
+  </g>
+</svg>

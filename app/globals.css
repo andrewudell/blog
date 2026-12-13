@@ -79,22 +79,24 @@ body {
   width: 5.8%;
   height: 52%;
 }
-.tuttle,
-.leaves,
-.kelly {
+/* Center the group on the monitor, with equal gaps and a shared centerline. */
+.kelly,
+.leaves {
   top: 15.85%;
   height: 14.3%;
 }
-.tuttle {
-  left: 34.8%;
-  width: 7.3%;
+.nevelson {
+  left: 33.605%;
+  width: 9.69%;
+  top: 16.2075%;
+  height: 13.585%;
 }
 .kelly {
-  left: 43.3%;
+  left: 44.495%;
   width: 12.1%;
 }
 .leaves {
-  left: 56.6%;
+  left: 57.795%;
   width: 7.3%;
 }
 .cabin {
@@ -115,23 +117,11 @@ body {
   width: 4.4%;
   height: 7.4%;
 }
-.object:before {
-  content: '';
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 100%;
-  background: #fff9df;
-  border: 1px solid white;
-  box-shadow:
-    0 0 0 5px #ffffff36,
-    0 0 0 6px #3623144d,
-    0 2px 10px #29190caa;
-  transition: scale 0.18s;
-}
-.object[href='/investments']:before,
-.object[href='/guestbook']:before {
-  left: 9%;
+.object:focus-visible {
+  outline: 2px solid #fffbe5;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #2d2017a6;
+  border-radius: 3px;
 }
 .gallery {
   margin: auto;
@@ -142,8 +132,15 @@ body {
   background: var(--page);
   box-shadow: 0 16px 55px #0005;
 }
-.gallery-tuttle {
-  width: min(84vw, 55svh, 390px);
+.gallery-nevelson {
+  width: min(92vw, 95svh, 740px);
+}
+.caption .art-credit {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #6c6054;
+  max-width: 62ch;
+  margin-top: 10px;
 }
 .gallery-sculpture {
   width: min(90vw, 48svh, 550px);
@@ -197,23 +194,6 @@ body {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.object:before {
-  opacity: 0.84;
-}
-@media (hover: hover) {
-  .scene .object:before {
-    opacity: 0;
-  }
-  .object:before {
-    transition:
-      opacity 0.28s,
-      scale 0.18s;
-  }
-}
-.object[href='/about']:before {
-  bottom: 16%;
-}
-.object span,
 .desk-menu > button {
   background: #122827f5;
   color: #fffae9;
@@ -225,44 +205,6 @@ body {
   font-size: clamp(12px, 1.1vw, 16px);
   white-space: nowrap;
 }
-.labeled .object span {
-  font-size: min(1.12vw, 1.75svh);
-  padding: 0.21em 0.68em;
-  line-height: 1.15;
-}
-.labeled .object[href='/guestbook'] span {
-  translate: 0 -23%;
-}
-.object span {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(6px);
-  transition:
-    opacity 0.18s,
-    transform 0.18s;
-}
-.object[href='/about'] span {
-  position: absolute;
-  bottom: 3%;
-}
-.object:is(:hover, :focus-visible),
-.labeled .object {
-  z-index: 1;
-}
-.object:is(:hover, :focus-visible) span,
-.labeled .object span {
-  opacity: 1;
-  transform: none;
-}
-.object:is(:hover, :focus-visible):before,
-.labeled .object:before {
-  scale: 0;
-}
-.object:focus-visible span,
-.labeled .object:hover span {
-  outline: 3px solid #ffcf73;
-}
 .desk-menu {
   position: absolute;
   z-index: 4;
@@ -270,10 +212,8 @@ body {
   left: clamp(12px, 1.25vw, 24px);
 }
 .desk-menu > button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 15px;
+  display: block;
+  min-width: 5em;
   margin-right: auto;
 }
 .desk-menu > div {
@@ -494,76 +434,7 @@ button.hypercard-button {
       clamp(16px, 4.5vw, 21px) Georgia,
       serif;
   }
-  .object:before {
-    width: 6px;
-    height: 6px;
-    box-shadow:
-      0 0 0 3px #ffffff50,
-      0 1px 4px #311205;
-  }
-  .object span {
-    font-size: 11px;
-    padding: 2px 6px;
-  }
-  .labeled .object span {
-    font-size: 2.08vw;
-    line-height: 1.1;
-    padding: 0.18em 0.45em;
-  }
-  .labeled .object[href='/guestbook'] span {
-    translate: -8% -64%;
-  }
-  .labeled .object[href='/about'] span {
-    translate: -10% -10%;
-  }
-  .labeled .object[href='/contact'] span {
-    translate: 0 150%;
-  }
-  .labeled .object[href='/investments'] span {
-    translate: -12% -3%;
-  }
-  .labeled .object[href='/projects#gocart'] span {
-    translate: 23% 155%;
-  }
-  .labeled .object[href='/places'] span {
-    translate: -16% 52%;
-  }
-  .labeled .object[href='/projects#surfboard'] span {
-    translate: -14% 0;
-  }
-  .labeled .object[href='/projects#guitar'] span {
-    translate: -14% 70%;
-  }
-  .labeled .tuttle span {
-    translate: -3% -110%;
-  }
-  .labeled .kelly span {
-    translate: -12% 120%;
-  }
-
-  .labeled .sculpture span {
-    translate: -28% 70%;
-  }
-  .labeled .cabin span {
-    translate: 0 -65%;
-  }
-  .labeled .object[href='/writing'] span {
-    translate: 0 50%;
-  }
-  .labeled .pendant span {
-    translate: 0 -35%;
-  }
-  .labeled .lamp span {
-    translate: 0 140%;
-  }
   .desk-menu > button {
     font-size: 14px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .night,
-  .object:before,
-  .object span {
-    transition: none;
   }
 }

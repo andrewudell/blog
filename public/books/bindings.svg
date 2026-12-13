@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 93" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="round">
+      <stop stop-color="#381b0b" stop-opacity=".64"/>
+      <stop offset=".05" stop-color="#ffa55f" stop-opacity=".43"/>
+      <stop offset=".13" stop-color="#fffad9" stop-opacity=".52"/>
+      <stop offset=".24" stop-color="#ffe4b5" stop-opacity=".13"/>
+      <stop offset=".45" stop-color="#bb6733" stop-opacity=".1"/>
+      <stop offset=".83" stop-color="#361304" stop-opacity=".33"/>
+      <stop offset=".94" stop-color="#211302" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#e7b57b" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#fff9cf" stop-opacity=".5"/>
+      <stop offset=".028" stop-color="#ef942d" stop-opacity=".08"/>
+      <stop offset=".35" stop-color="#fa8525" stop-opacity=".07"/>
+      <stop offset=".88" stop-color="#471807" stop-opacity=".16"/>
+      <stop offset=".975" stop-color="#281000" stop-opacity=".39"/>
+      <stop offset="1" stop-color="#0d0602" stop-opacity=".72"/>
+    </linearGradient>
+    <pattern id="linen" width="1.5" height="1.5" patternUnits="userSpaceOnUse">
+      <path d="M0 0h2M0 0v2" stroke="#5b301a" stroke-width=".65" opacity=".16"/>
+    </pattern>
+    <g id="binding">
+      <rect width="30" height="90" rx="2" fill="url(#linen)"/>
+      <rect width="30" height="90" rx="2" fill="url(#round)"/>
+      <rect width="30" height="90" rx="2" fill="url(#light)"/>
+      <path d="M2 2Q12 0 28 2" stroke="#ffdfb3" stroke-opacity=".4" fill="none"/>
+    </g>
+  </defs>
+  <path fill="#381703" d="M4 14L32 9 48 6 87 13 116 90 5 92Z"/>
+  <g transform="translate(3 9) scale(.96 .92)">
+    <rect width="30" height="90" rx="2" fill="#e8d8bb"/>
+    <path d="M8 6V84M21 6V84" stroke="#97744d" stroke-width=".55"/>
+    <text transform="translate(12 10) rotate(90)" font-family="Georgia,serif" font-weight="bold" font-size="6" textLength="57" lengthAdjust="spacingAndGlyphs" fill="#25170e">THE COOK’S ATELIER</text>
+    <text x="14" y="80" text-anchor="middle" font-family="serif" font-size="3.3">ABRAMS</text>
+    <use href="#binding"/>
+  </g>
+  <g transform="translate(31 3) scale(.84 .99)">
+    <rect width="30" height="90" rx="2" fill="#a72717"/>
+    <path d="M4 11l22 -2M4 14l22 2M5 18l20 -1" stroke-width="3" stroke="#ef6f49"/>
+    <text transform="translate(11 23) rotate(90)" fill="#fff4d8" font-family="Georgia,serif" font-size="8.6" textLength="50" lengthAdjust="spacingAndGlyphs">Interaction of Color</text>
+    <text x="15" y="83" text-anchor="middle" fill="#ffe2bb" font-size="5.5">Yale</text>
+    <use href="#binding"/>
+  </g>
+  <g transform="translate(56 8) scale(.53 .93)">
+    <rect width="30" height="90" rx="2" fill="#e7e0c6"/>
+    <text transform="translate(10 6) rotate(90)" fill="#213724" font-family="Georgia,serif" font-weight="bold" font-size="12" textLength="65" lengthAdjust="spacingAndGlyphs">The Very Hungry Caterpillar</text>
+    <circle cx="15" cy="80" r="4" fill="#b82c17"/>
+    <use href="#binding"/>
+  </g>
+  <g transform="translate(71 13) rotate(-13) scale(1.01 .912)">
+    <rect width="30" height="90" rx="2" fill="#39483a"/>
+    <path stroke="#dfbd85" stroke-width=".65" d="M3 5H27M3 7H27M3 77H27"/>
+    <text transform="translate(14 11) rotate(90)" fill="#fff1c2" font-family="Georgia,serif" font-weight="bold" font-size="7.8" textLength="60" lengthAdjust="spacingAndGlyphs">THE WAY THINGS WORK</text>
+    <text transform="translate(7 21) rotate(90)" fill="#f1d9b2" font-size="4.4" letter-spacing=".45">David Macaulay</text>
+    <use href="#binding"/>
+  </g>
+</svg>

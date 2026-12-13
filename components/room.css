@@ -13,6 +13,7 @@
 .miniature svg,
 .kart img,
 .night,
+.coffee::after,
 .sun {
   transition:
     filter 0.85s ease,
@@ -155,6 +156,214 @@
   font-size: clamp(12px, 1.02vw, 15px);
   padding: 0.45em 0.92em;
 }
+/* Light only the object under the pointer. The baked-in props use
+   silhouettes in their own coordinates, independent of the hit areas. */
+@media (hover: hover) and (pointer: fine) {
+  .scene:not(.approach) .object:hover,
+  .scene:not(.approach):has(.cabin:hover) .miniature,
+  .scene:not(.approach):has([href='/projects#gocart']:hover) .kart {
+    --light-up: 0.62;
+  }
+}
+.object:focus-visible {
+  --light-up: 1;
+}
+.object:has(.artwork),
+.object[href='/books'],
+.object[href='/writing'],
+.miniature,
+.kart {
+  filter: brightness(calc(1 + var(--light-up, 0) * 0.28));
+  transition: filter 180ms ease-out;
+}
+.object::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, #ffedbd30, #ffdd8b09);
+  backdrop-filter: brightness(1.18) saturate(1.08);
+  clip-path: var(--shape, inset(0 round 0.28cqw));
+  opacity: var(--light-up, 0);
+  transition: opacity 160ms ease-out;
+}
+.object:is(
+    :has(.artwork),
+    [href='/books'],
+    [href='/writing'],
+    .cabin,
+    [href='/projects#gocart']
+  )::after {
+  content: none;
+}
+.object[href='/projects#surfboard'] {
+  /* The chair obscures the lower left rail. */
+  --shape: polygon(
+    45% 0%,
+    54% 3%,
+    67% 9%,
+    79% 17%,
+    88% 27%,
+    94% 39%,
+    98% 55%,
+    97% 71%,
+    93% 84%,
+    86% 95%,
+    80% 100%,
+    61% 93%,
+    42% 100%,
+    33% 94%,
+    22% 83%,
+    17% 72%,
+    38% 50%,
+    35% 49%,
+    5% 51%,
+    1% 36%,
+    3% 28%,
+    10% 20%,
+    20% 12%,
+    32% 5%
+  );
+}
+.object[href='/projects#guitar'] {
+  --shape: polygon(
+    49% 2%,
+    59% 0.5%,
+    67% 2%,
+    61% 6%,
+    65% 15%,
+    56% 18%,
+    59% 64%,
+    69% 66%,
+    78% 65%,
+    81% 60%,
+    88% 60%,
+    92% 65%,
+    84% 74%,
+    99% 87%,
+    97% 94%,
+    83% 98%,
+    55% 100%,
+    27% 99%,
+    8% 96%,
+    1% 91%,
+    3% 83%,
+    15% 72%,
+    6% 62%,
+    7% 56%,
+    15% 53%,
+    21% 54%,
+    23% 60%,
+    31% 61%,
+    40% 60%,
+    43% 20%,
+    35% 18%,
+    39% 13%
+  );
+}
+
+.object[href='/contact'] {
+  --shape: polygon(5% 4%, 93% 4%, 97% 85%, 1% 85%);
+}
+.object[href='/places'] {
+  --shape: inset(10% 2% 9% 1% round 1cqw);
+}
+.object[href='/guestbook'] {
+  --shape: polygon(3% 9%, 90% 3%, 100% 34%, 100% 100%, 10% 100%, 3% 68%);
+}
+.object[href='/investments'] {
+  --shape: polygon(0 0, 100% 0, 100% 84%, 10% 84%, 0 34%);
+}
+.object.honey {
+  --shape: inset(16% 25% 9% 25% round 0.45cqw);
+}
+.object.sculpture {
+  --shape: polygon(
+    25% 5%,
+    34% 1%,
+    34% 46%,
+    39% 47%,
+    41% 76%,
+    68% 91%,
+    85% 90%,
+    85% 98%,
+    8% 98%,
+    8% 91%,
+    37% 91%,
+    21% 76%,
+    21% 46%,
+    25% 46%
+  );
+}
+.object.lamp {
+  --shape: polygon(2% 1%, 98% 1%, 87% 45%, 98% 85%, 3% 84%, 14% 48%);
+}
+.object.pendant {
+  --shape: polygon(
+    27% 9%,
+    72% 9%,
+    62% 27%,
+    100% 51%,
+    73% 60%,
+    64% 95%,
+    35% 95%,
+    27% 60%,
+    0 51%,
+    38% 27%
+  );
+}
+
+/* Continue the wall above the shelf behind the narrower book spines. */
+.shelf-wall {
+  position: absolute;
+  pointer-events: none;
+  left: 19.3%;
+  width: 9.65%;
+  top: 15.55%;
+  height: 10.81%;
+  background: linear-gradient(100deg, #ffc481, #eba15b 48%, #bf753d 95%);
+  mask-image:
+    linear-gradient(to right, transparent, black 14%, black 93%, transparent),
+    linear-gradient(to bottom, transparent, black 15%, black);
+  mask-composite: intersect;
+}
+.shelf-wall::before,
+.shelf-wall::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-position: -35cqw -17.45cqw;
+  background-size: 220cqw 120cqw;
+}
+.shelf-wall::before {
+  background-image: url(/desk.webp);
+  mask-image: linear-gradient(90deg, #0009, #0003);
+}
+.shelf-wall::after {
+  background-image:
+    linear-gradient(90deg, #3b405c55, #433d50ec), url(/evening.webp);
+  background-position:
+    0 0,
+    -35cqw -17.45cqw;
+  background-size:
+    cover,
+    220cqw 120cqw;
+  opacity: var(--dark);
+  transition: opacity 0.85s ease;
+}
+.writing-pad {
+  pointer-events: none;
+  filter: brightness(calc(1 - var(--dark) * 0.21))
+    drop-shadow(0.12cqw 0.19cqw 0.14cqw #301000a1);
+}
+.bindings {
+  pointer-events: none;
+  filter: brightness(calc(1 - var(--dark) * 0.52))
+    sepia(calc(0.16 + var(--dark) * 0.12))
+    drop-shadow(0.1cqw 0.1cqw 0.12cqw #29150585)
+    drop-shadow(0.43cqw 0.05cqw 0.36cqw #5023086b);
+  transition: filter 0.85s ease;
+}
 /* Real print textures set inside bevelled, matching walnut frames. */
 .artwork {
   position: absolute;
@@ -180,9 +389,22 @@
     var(--print) center center / var(--size) no-repeat;
   box-shadow: inset 0.12cqw 0.16cqw 0.38cqw #35150399;
 }
-.tuttle {
-  --print: url(/tuttle.webp);
-  --size: cover;
+.nevelson .artwork {
+  /* The museum photograph includes a margin of wall and floor. */
+  background: #161514 url(/nevelson.jpg) center 45% / 140% auto no-repeat;
+  border: none;
+  border-radius: 0;
+  filter: brightness(calc(1.28 - 0.14 * var(--dark))) sepia(0.2);
+  box-shadow:
+    inset 0.08cqw 0.08cqw 0.1cqw #fff2c833,
+    0.14cqw 0.14cqw #24211e,
+    0.25cqw 0.25cqw #181715,
+    0.36cqw 0.36cqw #12100f,
+    0.46cqw 0.48cqw 0.24cqw #31170899,
+    0.8cqw 0.88cqw 0.92cqw #33130478;
+}
+.nevelson .artwork::after {
+  background: linear-gradient(125deg, #ffbc7314, transparent 55%, #140a0540);
 }
 .leaves {
   --print: url(/leaves.jpg);
@@ -192,10 +414,7 @@
   --print: url(/kelly.webp);
   --size: 110% 108%;
 }
-.object:before,
-.object span {
-  z-index: 1;
-}
+
 .miniature,
 .kart,
 .life > * {
@@ -239,8 +458,10 @@
 .kart {
   width: 5.55%;
   top: 52%;
-  left: 72.28%;
-  transition: transform 0.75s cubic-bezier(0.25, 0.75, 0.37, 1);
+  left: 72.42%;
+  transition:
+    filter 180ms ease-out,
+    transform 0.75s cubic-bezier(0.25, 0.75, 0.37, 1);
 }
 .kart::before {
   inset: 64% 0 -7%;
@@ -253,16 +474,9 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .scene:has([href='/projects#gocart']:hover) .kart {
-    transform: translate(-22%, 14%);
-    transition-timing-function: cubic-bezier(0.2, 0.6, 0.28, 1.15);
+    transform: translate(-6%, 10%);
+    transition-timing-function: cubic-bezier(0.2, 0.6, 0.28, 1);
   }
-}
-.object[href='/projects#gocart'] span {
-  bottom: 106%;
-}
-.labeled .object[href='/projects#gocart'] span {
-  bottom: auto;
-  translate: 40% 85%;
 }
 .strings {
   position: absolute;
@@ -276,19 +490,69 @@
 .strings line:nth-child(-n + 3) {
   stroke: #c8ab84df;
 }
-.object[href='/projects#guitar']:hover span {
-  top: 10%;
-  right: 90%;
+/* Keep the cup, felt and steam on the same plane behind the map. */
+.coffee {
+  inset: 0;
+  translate: 0 -0.76%;
 }
-.labeled .object[href='/projects#guitar']:hover span {
-  top: auto;
-  right: auto;
+.coffee::before,
+.coffee::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(/desk.webp) center / 100% 100% no-repeat;
+  mask-image:
+    radial-gradient(
+      ellipse 1.96% 1.62% at 60.29% 50.95%,
+      black 83%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 1.65% 3.75% at 60.29% 53.1%,
+      black 87%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 1.14% 2.29% at 61.99% 53.91%,
+      black 77%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 2.6% 1.2% at 60.62% 55.6%,
+      black 48%,
+      transparent 91%
+    );
+  clip-path: inset(49.86% 36% 43.72% 58%);
 }
-.coaster {
-  width: 4.8%;
-  left: 57.86%;
-  top: 54.9%;
-  filter: drop-shadow(0 0.1cqw 0.07cqw #231400b3);
+.coffee::after {
+  background-image: url(/evening.webp);
+  opacity: var(--dark);
+}
+.coffee .coaster,
+.coffee .steam,
+.coffee .glaze {
+  position: absolute;
+  z-index: 1;
+}
+.coffee .coaster {
+  width: 4.45%;
+  left: 58.03%;
+  top: 54.96%;
+  filter: drop-shadow(0 0.08cqw 0.09cqw #261404aa);
+}
+/* Sample adjacent walnut in the thin strip below the felt. */
+.life::before {
+  content: '';
+  position: absolute;
+  inset: 54.85% 33.5% 43.68% 62.2%;
+  background: url(/desk.webp) -62.2cqw -34.28cqw / 100cqw 62.5cqw no-repeat;
+  translate: -4.1cqw 0;
+  mask-image: radial-gradient(
+    ellipse 49% 64% at 50% 67%,
+    black 64%,
+    transparent
+  );
+  filter: brightness(calc(0.83 - 0.23 * var(--dark)));
 }
 .steam {
   width: 3.4%;
@@ -602,10 +866,7 @@
 .scene.approach {
   transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.66);
 }
-.scene.approach .object span,
-.scene.approach .object::before {
-  opacity: 0;
-}
+
 .gallery {
   max-height: calc(100svh - 32px);
   overflow-y: auto;
@@ -806,51 +1067,14 @@
   }
 }
 
-@media (aspect-ratio > 1/1) {
-  .labeled .leaves span {
-    translate: 12% 0;
-  }
-  .labeled .kelly span {
-    translate: -5% 0;
-  }
-  .labeled .cabin span {
-    translate: -7% -40%;
-  }
-  .labeled .object[href='/writing'] span {
-    translate: 4% 18%;
-  }
-}
-
 @media (max-aspect-ratio: 1/1) {
   .room::before {
     background:
       linear-gradient(180deg, #091e24d4, #0d2d35c9),
       url(/desk.webp) center/cover;
   }
-  .labeled .leaves span {
-    translate: 15% -102%;
-  }
-  .labeled .object[href='/projects#gocart'] span {
-    translate: 32% 125%;
-  }
-  .labeled .object[href='/places'] span {
-    translate: -14% 54%;
-  }
-  .labeled .object[href='/investments'] span {
-    translate: -17% 0;
-  }
-  .labeled .object[href='/guestbook'] span {
-    translate: 0 -60%;
-  }
 }
-@media (hover: none) {
-  .scene:not(.labeled) .honey span {
-    translate: 24% 0;
-  }
-  .scene:not(.labeled) .object[href='/projects#surfboard'] span {
-    translate: -15% 0;
-  }
-}
+.room.still .object::after,
 .room.still .gallery::backdrop,
 .room.still .bulb::before,
 .room.still .bulb::after,
@@ -871,6 +1095,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .room *,
+  .object::after,
   .gallery::backdrop,
   .reading::before,
   .paper,
@@ -889,4 +1114,14 @@
   .steam {
     display: none;
   }
+}
+
+.reading[data-kind='books'] {
+  padding-block: clamp(16px, 3.8svh, 48px);
+}
+.reading[data-kind='books'] .paper {
+  padding-block: clamp(24px, 4.2svh, 48px);
+}
+.reading[data-kind='books'] .byline {
+  margin-bottom: clamp(16px, 2.5svh, 28px);
 }

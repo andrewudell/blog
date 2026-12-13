@@ -194,36 +194,38 @@ export function RoomLife({
         <i />
       </div>
       <div className="glint lacquer" />
-      <div className="glint glaze" />
       <div className="glint grain" />
-      <svg className="coaster" viewBox="0 0 76 19">
-        <defs>
-          <linearGradient id="wool">
-            <stop stopColor="#729840" />
-            <stop offset=".48" stopColor="#416b31" />
-            <stop offset="1" stopColor="#345125" />
-          </linearGradient>
-        </defs>
-        <path d="M3 8Q38 16 73 8V12C73 20 3 20 3 12Z" fill="#1f3f1e" />
-        <path
-          d="M16 3L16 6C16 13 60 13 60 6L60 3C81 6 80 15 38 15C-4 15 -5 6 16 3"
-          fill="url(#wool)"
-        />
-      </svg>
-      <svg className="steam" viewBox="0 0 54 80">
-        {[0, 1, 2].map((n) => (
+      <div className="coffee">
+        <div className="glint glaze" />
+        <svg className="coaster" viewBox="0 0 76 19">
+          <defs>
+            <linearGradient id="wool">
+              <stop stopColor="#729840" />
+              <stop offset=".48" stopColor="#416b31" />
+              <stop offset="1" stopColor="#345125" />
+            </linearGradient>
+          </defs>
+          <path d="M3 8Q38 16 73 8V12C73 20 3 20 3 12Z" fill="#1f3f1e" />
           <path
-            key={n}
-            d={
-              [
-                'M24 78Q39 64 24 48T29 17',
-                'M31 76Q15 65 30 53T23 18',
-                'M21 76C15 51 46 53 28 30',
-              ][n]
-            }
+            d="M16 3L16 6C16 13 60 13 60 6L60 3C81 6 80 15 38 15C-4 15 -5 6 16 3"
+            fill="url(#wool)"
           />
-        ))}
-      </svg>
+        </svg>
+        <svg className="steam" viewBox="0 0 54 80">
+          {[0, 1, 2].map((n) => (
+            <path
+              key={n}
+              d={
+                [
+                  'M24 78Q39 64 24 48T29 17',
+                  'M31 76Q15 65 30 53T23 18',
+                  'M21 76C15 51 46 53 28 30',
+                ][n]
+              }
+            />
+          ))}
+        </svg>
+      </div>
       {animate && daytime && <Bee />}
     </div>
   );

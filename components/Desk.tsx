@@ -19,6 +19,7 @@ const pages = [
   ['Projects', '/projects'],
   ['Angel investments', '/investments'],
   ['Places', '/places'],
+  ['Books', '/books'],
   ['Guestbook', '/guestbook'],
   ['Contact', '/contact'],
 ];
@@ -26,12 +27,13 @@ const pages = [
 // Positions are percentages of the uncropped 8:5 scene.
 const objects: [string, string, number, number, number, number][] = [
   ['About me', '/about', 39.1, 32, 20.6, 17.1],
-  ['Blog posts', '/writing', 33.1, 53.9, 7.4, 5.7],
+  ['Blog posts', '/writing', 33.0, 53.35, 7.55, 6.25],
   ['Go-cart', '/projects#gocart', 72.2, 51.8, 5.6, 6.2],
   ['Investments', '/investments', 64.4, 51.9, 7.8, 3],
   ['Guestbook', '/guestbook', 64.6, 48.5, 9.8, 3.4],
   ['Contact', '/contact', 45.4, 56.9, 7.2, 2.9],
   ['Places', '/places', 59.2, 56.1, 12.7, 3.9],
+  ['Books', '/books', 21.95, 18.2, 4.35, 8.2],
   ['Guitar', '/projects#guitar', 90.9, 4.4, 8.1, 41.5],
   ['Surfboard', '/projects#surfboard', 81.1, 20.4, 9.3, 55.5],
 ];
@@ -50,15 +52,17 @@ const exhibits = {
     alt: 'A laser-cut cardboard cabin on stilts with a narrow footbridge leading to the front door.',
     width: 1752,
     height: 897,
-    note: 'I took a bunch of architecture in college and if I didn’t work in tech, I’d probably be an architect!',
+    note: "I took a bunch of architecture in college and if I didn’t work in tech, I’d probably be an architect! This isn't a model I made...will add one soon!",
   },
-  tuttle: {
-    label: 'Untitled',
-    src: '/tuttle.webp',
-    alt: 'A small red watercolor wash on a cream sheet of paper.',
-    width: 780,
-    height: 975,
-    note: 'Richard Tuttle, 1967',
+  nevelson: {
+    label: 'Black Chord',
+    src: '/nevelson.jpg',
+    alt: 'A grid of deep wooden boxes filled with carved and turned wooden forms, all painted black.',
+    width: 1024,
+    height: 768,
+    note: 'Louise Nevelson, 1964',
+    credit:
+      'Whitney Museum of American Art, New York. Photograph by Ron Amstutz. © 2025 Estate of Louise Nevelson / Artists Rights Society (ARS), New York.',
   },
   kelly: {
     label: 'Blue Green Red',
@@ -95,7 +99,6 @@ export default function Desk({ covered }: { covered: boolean }) {
   const [motion, setMotion] = useState(true);
   const scene = useRef<HTMLDivElement>(null);
   const target = useRef<HTMLElement | null>(null);
-  const [show, setShow] = useState(false);
   const [menu, setMenu] = useState(false);
   const gallery = useRef<HTMLDialogElement>(null);
   const [exhibit, setExhibit] = useState<keyof typeof exhibits | null>(null);
@@ -190,18 +193,7 @@ export default function Desk({ covered }: { covered: boolean }) {
           aria-expanded={menu}
           onClick={() => setMenu(!menu)}
         >
-          <svg
-            width="16"
-            height="16"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            aria-hidden="true"
-          >
-            <path
-              d={menu ? 'M3 3l10 10M3 13L13 3' : 'M1 4h14M1 8h14M1 12h14'}
-            />
-          </svg>
-          Menu
+          {menu ? 'Close' : 'Menu'}
         </button>
         {menu && (
           <div>
@@ -230,16 +222,6 @@ export default function Desk({ covered }: { covered: boolean }) {
             >
               {motion ? 'Pause motion' : 'Resume motion'}
             </button>
-            <button
-              aria-pressed={show}
-              onClick={() => {
-                setShow(!show);
-                setMenu(false);
-                trigger.current?.focus();
-              }}
-            >
-              {show ? 'Hide labels' : 'Show labels'}
-            </button>
           </div>
         )}
       </nav>
@@ -248,14 +230,11 @@ export default function Desk({ covered }: { covered: boolean }) {
         COO at <Link href="/about#work">Prowork</Link>. Previously at Dropbox
         and Thrive Capital.
       </div>
-      <div
-        ref={scene}
-        className={`scene ${show ? 'labeled' : ''} ${closeUp ? 'approach' : ''}`}
-      >
+      <div ref={scene} className={closeUp ? 'scene approach' : 'scene'}>
         <div className="room-light">
           <Image
             src="/desk.webp"
-            alt="A walnut desk with a miniature cabin, a jar of honey on the windowsill, a sculpture on the bookshelf, three framed works, a chartreuse mug on green felt beside the mouse, a wall-mounted guitar and a surfboard."
+            alt="A walnut desk with a miniature cabin, a jar of honey on the windowsill, a sculpture on the bookshelf, two framed works and a black wall sculpture, a chartreuse mug on green felt beside the mouse, a wall-mounted guitar and a surfboard."
             fill
             priority
             unoptimized
@@ -278,6 +257,7 @@ export default function Desk({ covered }: { covered: boolean }) {
             data-lit={lighting.isOn('pendant')}
           />
         </div>
+        <div aria-hidden="true" className="shelf-wall" />
         <RoomLife animate={motion && !closeUp} daytime={!dim} />
         <Kart />
         <Cabin />
@@ -285,6 +265,7 @@ export default function Desk({ covered }: { covered: boolean }) {
           <Link
             href={url}
             key={url}
+            aria-label={label}
             className={`object ${origin === url ? 'origin' : ''}`}
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -310,7 +291,26 @@ export default function Desk({ covered }: { covered: boolean }) {
               </b>
             )}
             {url === '/projects#guitar' && <Strings />}
-            <span>{label}</span>
+            {url === '/writing' && (
+              <Image
+                className="writing-pad"
+                aria-hidden="true"
+                alt=""
+                src="/notepad.svg"
+                fill
+                unoptimized
+              />
+            )}
+            {url === '/books' && (
+              <Image
+                className="bindings"
+                aria-hidden="true"
+                alt=""
+                src="/books/bindings.svg"
+                fill
+                unoptimized
+              />
+            )}
           </Link>
         ))}
         {(Object.keys(exhibits) as (keyof typeof exhibits)[]).map((id) => (
@@ -318,13 +318,13 @@ export default function Desk({ covered }: { covered: boolean }) {
             key={id}
             type="button"
             className={`object ${id} ${exhibit === id ? 'origin' : ''}`}
+            aria-label={exhibits[id].label}
             aria-haspopup="dialog"
             onClick={() => setExhibit(id)}
           >
-            {['kelly', 'tuttle', 'leaves'].includes(id) && (
+            {['kelly', 'nevelson', 'leaves'].includes(id) && (
               <i aria-hidden="true" className="artwork" />
             )}
-            <span>{exhibits[id].label}</span>
           </button>
         ))}
         {(Object.keys(fixtures) as (keyof typeof fixtures)[]).map((id) => (
@@ -335,9 +335,7 @@ export default function Desk({ covered }: { covered: boolean }) {
             aria-label={fixtures[id]}
             aria-pressed={lighting.isOn(id)}
             onClick={() => lighting.toggle(id)}
-          >
-            <span>{lighting.isOn(id) ? 'Light off' : 'Light on'}</span>
-          </button>
+          />
         ))}
       </div>
       {selected && (
@@ -371,6 +369,9 @@ export default function Desk({ covered }: { covered: boolean }) {
             <div>
               <span id="exhibit-title">{selected.label}</span>
               {'note' in selected && <small>{selected.note}</small>}
+              {'credit' in selected && (
+                <small className="art-credit">{selected.credit}</small>
+              )}
             </div>
             <button onClick={() => gallery.current?.close()}>Close</button>
           </div>

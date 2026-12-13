@@ -1,5 +1,5 @@
 /* Choose one resolution for the whole scene, including every local sample
-   (lighting masks, surfboard, mug and miniature). The scene is constrained
+   (lighting masks, surfboard and miniature). The scene is constrained
    by both viewport dimensions. Keep the compact textures on phones. */
 .room {
   --day-view: url(/desk.webp);
@@ -35,16 +35,15 @@
 .artwork,
 .branches,
 .monitor-power,
-.cup,
 .keyboard,
 .journals,
+.glasses,
 .hardware,
 .saver::after,
 .miniature img,
 .miniature svg,
 .kart img,
 .night,
-.coffee::after,
 .sun {
   transition:
     filter 0.85s ease,
@@ -244,6 +243,7 @@
     .sculpture,
     [href='/books'],
     [href='/writing'],
+    [href='/contact'],
     .cabin,
     [href='/projects#gocart']
   )::after {
@@ -315,17 +315,49 @@
   );
 }
 
+/* The letter and its hit area end just above the Guestbook spine. */
 .object[href='/contact'] {
-  --shape: polygon(5% 4%, 93% 4%, 97% 85%, 1% 85%);
+  background: url(/envelope.svg) center / 100% 100% no-repeat;
+  filter: brightness(
+    calc(1 - var(--dark) * 0.19 + var(--ceiling-light, 0) * 0.12 + var(--light-up, 0) * 0.27)
+  );
+  transition: filter 180ms ease-out;
 }
 .object[href='/places'] {
-  --shape: inset(10% 2% 9% 1% round 1cqw);
+  /* Follow the paper curls and the raised strap without lighting the desk. */
+  --shape: polygon(
+    0.6% 43%,
+    1.5% 22%,
+    3.1% 12%,
+    5.3% 9%,
+    33% 16%,
+    48.2% 17%,
+    49% 8%,
+    54.2% 4%,
+    57% 7%,
+    59% 17%,
+    95% 10%,
+    96.8% 16%,
+    98.4% 35%,
+    98.5% 58%,
+    97% 75%,
+    61% 82%,
+    58.5% 90%,
+    54% 93%,
+    52% 84%,
+    6% 92%,
+    3.5% 89%,
+    1.4% 76%
+  );
+}
+.object[href='/places']::after {
+  translate: 0 calc(-4% * var(--dark));
 }
 .object[href='/guestbook'] {
-  --shape: polygon(3% 9%, 90% 3%, 100% 34%, 100% 100%, 10% 100%, 3% 68%);
+  --shape: polygon(3% 8%, 99% 0, 99% 94%, 10% 100%, 3% 46%);
 }
 .object[href='/investments'] {
-  --shape: polygon(0 0, 100% 0, 100% 84%, 10% 84%, 0 34%);
+  --shape: polygon(2% 0, 99% 0, 99% 89%, 9% 94%, 2% 49%);
 }
 .object.honey::after {
   /* Only brighten the silhouette, even when the touch area is larger. */
@@ -732,35 +764,49 @@
     filter 180ms ease-out,
     transform 0.75s cubic-bezier(0.25, 0.75, 0.37, 1);
 }
-.kart::before,
-.kart::after {
-  content: '';
+.kart-shadow {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: -1;
 }
+/* Soft, short reflections on the wood under the two right tires.
+   The wheel on the left rests on wool and has no reflection. */
 .kart::before {
-  background: radial-gradient(
-    ellipse 62% 24% at 50% 50%,
-    #180807ec 23%,
-    transparent 82%
-  );
-  transform: translate(1%, 28%) rotate(-11deg);
-}
-.kart::after {
+  content: '';
+  position: absolute;
+  inset: 0 -12% -24% 0;
   background:
-    radial-gradient(ellipse 38% 7% at 34% 91%, #11080399, transparent),
-    radial-gradient(ellipse 10% 4.7% at 6% 87%, #160600e8, transparent),
-    radial-gradient(ellipse 12% 4.5% at 62% 97%, #140705fa, transparent),
-    radial-gradient(ellipse 9% 4% at 94% 62%, #160900eb, transparent);
+    radial-gradient(ellipse 6.4% 13% at 56% 79%, #210e0899, transparent),
+    radial-gradient(ellipse 5.4% 10% at 85% 51%, #24130d80, transparent);
   z-index: -1;
 }
 .kart img {
   width: 100%;
   filter: brightness(
-      calc(0.89 - var(--dark) * 0.44 + var(--ceiling-light, 0) * 0.1)
+      calc(0.83 - var(--dark) * 0.37 + var(--ceiling-light, 0) * 0.09)
     )
-    saturate(calc(0.97 - var(--dark) * 0.17))
-    drop-shadow(0.03cqw 0.13cqw 0.08cqw #16060070);
+    sepia(calc(0.18 - var(--dark) * 0.12))
+    saturate(calc(1.13 - var(--dark) * 0.27)) blur(0.022cqw);
+  /* The soft pile hides the last sliver of tread. */
+  mask-image: radial-gradient(
+    ellipse 7% 2.2% at 6% 88%,
+    transparent 34%,
+    black 99%
+  );
+}
+.kart::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask: url(/kart.webp) center / 100% 100% no-repeat;
+  background:
+    linear-gradient(116deg, #ffba5d1a 8%, transparent 42%, #45190b29 85%),
+    linear-gradient(transparent 57%, #200e0629 100%);
+  opacity: calc(1 - var(--dark) * 0.7);
+  transition: opacity 0.85s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .object:hover .kart {
@@ -775,18 +821,28 @@
   left: 39.6%;
   width: 19.5%;
   pointer-events: none;
+  /* Keep the strumming area below the nut. The fixed portions of each
+     string extend above the SVG bounds to their tuning posts. */
+  overflow: visible;
+  fill: none;
   stroke: #e9d8b7ad;
+  opacity: calc(1 - var(--dark) * 0.21);
+  transition: opacity 0.85s ease;
+  stroke-linecap: round;
 }
-.strings line:nth-child(-n + 3) {
+.strings path {
+  filter: drop-shadow(0.026cqw 0.03cqw 0.023cqw #371904ad);
+}
+.strings g:nth-child(-n + 3) {
   stroke: #c8ab84df;
 }
 /* In focus on the walnut surface. These shapes resolve at the device's
    native scale, including the letterforms on the journals. */
 .keyboard {
-  left: 41.66667%;
-  top: 53.23232%;
-  width: 12.75253%;
-  height: 3.63636%;
+  left: 40.0253%;
+  top: 54.6828%;
+  width: 18.9394%;
+  height: 5.2367%;
   background: url(/keyboard.svg) center / 100% 100% no-repeat;
   filter: brightness(calc(0.955 - var(--dark) * 0.05))
     drop-shadow(0.04cqw 0.08cqw 0.065cqw #1d080684);
@@ -801,90 +857,33 @@
     calc(1 - var(--dark) * 0.26 + var(--ceiling-light, 0) * 0.1)
   );
 }
-.cup {
-  position: absolute;
-  z-index: 2;
-  width: 4.4192%;
-  height: 5.8586%;
-  left: 58.7121%;
-  top: 50.255%;
-  background: url(/ceramic.svg) center / 100% 100% no-repeat;
-  filter: drop-shadow(0.1cqw 0.12cqw 0.08cqw #15080070)
-    brightness(calc(1 - var(--dark) * 0.12 + var(--ceiling-light, 0) * 0.08));
+.glasses {
+  left: 26.9%;
+  top: 58.15%;
+  width: 7.05%;
+  height: auto;
+  translate: -50% -50%;
+  filter: brightness(
+    calc(0.97 - var(--dark) * 0.39 + var(--floor-light, 0) * 0.13)
+  );
 }
-
-/* Keep the cup, felt and steam on the same plane behind the map. */
+/* The rendered cup occupies (925, 487) to (1025, 559) in scene space.
+   The steam rises from the center of its rim, 44 units in from the left. */
 .coffee {
-  inset: 0;
-  translate: 0 -0.76%;
+  left: 58.3965%;
+  top: 49.0433%;
+  width: 6.3131%;
+  height: 7.2508%;
 }
-.coffee::before,
-.coffee::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--day-view) center / 100% 100% no-repeat;
-  mask-image:
-    radial-gradient(
-      ellipse 1.96% 1.62% at 60.29% 50.95%,
-      black 83%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 1.65% 3.75% at 60.29% 53.1%,
-      black 87%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 1.14% 2.29% at 61.99% 53.91%,
-      black 77%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 2.6% 1.2% at 60.62% 55.6%,
-      black 48%,
-      transparent 91%
-    );
-  clip-path: inset(49.86% 36% 43.72% 58%);
-}
-.coffee::after {
-  background-image: var(--night-view);
-  opacity: var(--dark);
-}
-.coffee .coaster,
 .coffee .steam,
 .coffee .glaze {
   position: absolute;
-  z-index: 3;
-}
-.coffee .coaster {
-  z-index: 1;
-  width: 4.45%;
-  left: 58.03%;
-  top: 54.96%;
-  filter: drop-shadow(0 0.055cqw 0.055cqw #261404df)
-    drop-shadow(0.22cqw 0.18cqw 0.14cqw #310e0096)
-    brightness(calc(0.93 - var(--dark) * 0.21));
-}
-/* Sample adjacent walnut in the thin strip below the felt. */
-.life::before {
-  content: '';
-  position: absolute;
-  inset: 54.85% 33.5% 43.68% 62.2%;
-  background: var(--day-view) -62.2cqw -34.28cqw / 100cqw 62.5cqw no-repeat;
-  translate: -4.1cqw 0;
-  mask-image: radial-gradient(
-    ellipse 49% 64% at 50% 67%,
-    black 64%,
-    transparent
-  );
-  filter: brightness(calc(0.83 - 0.23 * var(--dark)));
 }
 .steam {
-  width: 3.4%;
-  left: 58.6%;
-  top: 43%;
-  height: 8%;
+  width: 54%;
+  left: 17%;
+  top: -96%;
+  height: 111.11%;
   overflow: visible;
   filter: blur(0.105cqw);
 }
@@ -958,8 +957,8 @@
     radial-gradient(ellipse 3% 1% at 42% 68%, #ffe0a3, transparent),
     radial-gradient(ellipse 2% 0.82% at 62% 80%, #ffd698, transparent),
     radial-gradient(ellipse 8% 0.55% at 49% 84.5%, #ffda90b3, transparent),
-    radial-gradient(ellipse 4% 1% at 42% 8%, #fff2be, transparent),
-    radial-gradient(ellipse 3% 0.85% at 35.6% 18.7%, #fff2bf, transparent);
+    radial-gradient(ellipse 1.75% 0.53% at 39.5% 7.3%, #fff2be99, transparent),
+    radial-gradient(ellipse 1.7% 0.5% at 31.7% 15.25%, #fff2bf90, transparent);
   opacity: calc(0.86 - 0.71 * var(--dark) + var(--ceiling-light, 0) * 0.23);
 }
 .saver i {
@@ -1063,10 +1062,10 @@
   rotate: 12deg;
 }
 .glaze {
-  width: 0.42%;
-  height: 3.6%;
-  left: 59.15%;
-  top: 51.8%;
+  width: 5%;
+  height: 38%;
+  left: 30%;
+  top: 19%;
   animation-delay: -4s;
 }
 .grain {
@@ -1490,8 +1489,13 @@
   margin-bottom: clamp(16px, 2.5svh, 28px);
 }
 
-/* Extend the small shelf touch targets away from their shared edge. */
+/* Grow touch targets away from their neighbors on the shelf and desk. */
 @media (pointer: coarse) {
+  .object[href='/contact']::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, 100% - 24px) 0 0;
+  }
   .object.disc::after,
   .object[href='/books']::after {
     content: '';

@@ -5,6 +5,41 @@ import { strings } from './useRoom';
 export function Kart() {
   return (
     <div className="kart" aria-hidden="true">
+      {/* The deck and tire shadows follow the same projection and motion as the cart. */}
+      <svg
+        className="kart-shadow"
+        viewBox="0 0 960 640"
+        fill="#100705"
+        colorInterpolationFilters="sRGB"
+      >
+        <defs>
+          <filter id="kart-spill" x="-35%" y="-60%" width="170%" height="220%">
+            <feGaussianBlur stdDeviation="53 32" />
+          </filter>
+          <filter
+            id="kart-contact"
+            x="-25%"
+            y="-40%"
+            width="150%"
+            height="180%"
+          >
+            <feGaussianBlur stdDeviation="13 7" />
+          </filter>
+        </defs>
+        <g filter="url(#kart-spill)">
+          <path
+            d="M44 564L482 370 922 379 991 405 630 633 93 576Z"
+            opacity=".5"
+          />
+          <ellipse cx="648" cy="430" rx="322" ry="80" opacity=".28" />
+        </g>
+        <g filter="url(#kart-contact)">
+          <path d="M52 553L477 368 918 388 565 604Z" opacity=".41" />
+          <ellipse cx="58" cy="555" rx="43" ry="11" opacity=".88" />
+          <ellipse cx="601" cy="617" rx="48" ry="12" opacity=".86" />
+          <ellipse cx="911" cy="396" rx="37" ry="10" opacity=".83" />
+        </g>
+      </svg>
       <Image src="/kart.webp" width={960} height={640} alt="" unoptimized />
     </div>
   );
@@ -26,25 +61,34 @@ export function Cabin() {
   );
 }
 
+// Tuning posts measured relative to the left edge of the neck at the nut.
+// The same scale on both axes keeps the wire gauge through each bend.
+const posts = [
+  [8.6, -69],
+  [24.6, -112],
+  [32.4, -155],
+  [45.6, -197],
+  [58.7, -241],
+  [70.7, -277],
+];
+
 export function Strings() {
   return (
     <svg
       className="strings"
-      viewBox="0 0 100 100"
+      viewBox="0 0 100 1084"
       preserveAspectRatio="none"
       aria-hidden="true"
     >
       {strings.map(({ hz, gauge }, i) => {
         const position = i / (strings.length - 1) - 0.5;
+        const nut = 50 + position * 60;
+        const [x, y] = posts[i];
         return (
-          <line
-            key={hz}
-            x1={50 + position * 60}
-            x2={50 + position * 84}
-            y1="0"
-            y2="100"
-            strokeWidth={gauge * 4}
-          />
+          <g key={hz} strokeWidth={gauge * 4}>
+            <path d={`M${nut} 0 L${x + 7} ${y} a7 7 0 0 0 -10 -6`} />
+            <line x1={nut} y1="0" x2={50 + position * 84} y2="1084" />
+          </g>
         );
       })}
     </svg>
@@ -193,6 +237,14 @@ export function RoomLife({
       </div>
       <div className="keyboard" />
       <div className="journals" />
+      <Image
+        className="glasses"
+        src="/glasses.webp"
+        alt=""
+        width={480}
+        height={180}
+        unoptimized
+      />
       <div className="saver">
         <i />
       </div>
@@ -200,22 +252,7 @@ export function RoomLife({
       <div className="glint lacquer" />
       <div className="glint grain" />
       <div className="coffee">
-        <div className="cup" />
         <div className="glint glaze" />
-        <svg className="coaster" viewBox="0 0 76 19">
-          <defs>
-            <linearGradient id="wool">
-              <stop stopColor="#729840" />
-              <stop offset=".48" stopColor="#416b31" />
-              <stop offset="1" stopColor="#345125" />
-            </linearGradient>
-          </defs>
-          <path d="M3 8Q38 16 73 8V12C73 20 3 20 3 12Z" fill="#1f3f1e" />
-          <path
-            d="M16 3L16 6C16 13 60 13 60 6L60 3C81 6 80 15 38 15C-4 15 -5 6 16 3"
-            fill="url(#wool)"
-          />
-        </svg>
         <svg className="steam" viewBox="0 0 54 80">
           {[0, 1, 2].map((n) => (
             <path

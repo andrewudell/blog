@@ -66,8 +66,7 @@ function materials(x, y) {
   if (y > 523 && y < 597 && x > 401 - (y - 523) * 0.8 && x < 1203) {
     if (
       (x > 523 && x < 641 && y < 592 && y > 533) ||
-      (x > 645 && x < 920 && y < 566) ||
-      (x > 718 && x < 831 && y > 566 && y < 590) ||
+      (x > 727 && x < 837 && y < 531) ||
       (x > 928 && x < 1000 && y < 558) ||
       (x > 936 && x < 1138 && y > 558 && y < 594) ||
       (x > 1018 && x < 1179 && y < 542)
@@ -309,6 +308,124 @@ function wool(x, y, night, light, contact, scene, idx, alpha) {
   }
 }
 
+// Clear the original cup and its reflection before placing the ceramic and
+// felt together on the restored surface. Continue each row of plaster or
+// walnut across its footprint.
+function clearMug(map, night) {
+  for (let y = 494; y <= 586; y++) {
+    const row = y * W * 3;
+    const left = y > 550 ? 929 : 925;
+    const right = 1007;
+    const paperTop = night ? 557 : 559;
+    // The mouse mat ends immediately beside the reflection. Borrow the
+    // walnut just above its corner rather than extending the mat sideways.
+    const matY = night && y > 553 && y < 567 ? 553 : y;
+    const rollY = (y - paperTop - 17) / 18;
+    const rim = 946.5 - 10 * Math.sqrt(Math.max(0, 1 - rollY * rollY));
+    for (let x = left; x < right; x++) {
+      const t = (x - left) / (right - left);
+      const paper = paperTop + Math.max(0, x - 947) * 0.055;
+      const cup = smooth((paper - y + 0.35) / 1.05);
+      const reflection = night
+        ? smooth((rim - x) / 1.35) * smooth((586 - y) / 7)
+        : 0;
+      const mask =
+        Math.max(cup, reflection) *
+        smooth((y - 494) / 4) *
+        smooth((x - left) / 3) *
+        smooth((right - x) / 7);
+      if (!mask) continue;
+      for (let c = 0; c < 3; c++) {
+        const i = row + x * 3 + c;
+        const a = map[(matY * W + left) * 3 + c];
+        // Below the cup the map occupies the right side of the row.
+        const b = map[(Math.min(y, 555) * W + right) * 3 + c];
+        map[i] = Math.round(mix(map[i], mix(a, b, t), mask));
+      }
+    }
+  }
+}
+
+// The mat, mouse and sealed letter are separate props in the web scene.
+// Continue the walnut through their old footprints, preserving the foot of
+// the display. The screen casts a warmer reflection in the evening view.
+function clearDesktop(map, night) {
+  const base = night ? 530 : 529;
+  for (let y = base; y < 596; y++) {
+    const row = y * W * 3;
+    const left = y < 539 ? 653 : 639;
+    // Feather the light behind the coaster up to the curve of the map.
+    const right = 936 + Math.round(20 * smooth((558 - y) / 10));
+    const sampleY = night && y > 553 && y < 568 ? 553 : y;
+    for (let x = left; x < right; x++) {
+      const t = (x - left) / (right - left);
+      const blend =
+        smooth(Math.min(x - left, right - x) / 7) *
+        smooth((y - base + 1) / 2) *
+        smooth((596 - y) / 4);
+      const distance = y - base;
+      const underStand = smooth((54 - Math.abs(x - 782)) / 3);
+      const contact = underStand * 0.68 * Math.exp(-distance / 1.7);
+      const reflection = underStand * Math.exp(-distance / 8);
+      const glow = pool(x, y, 794, 540, 105, 30);
+      for (let c = 0; c < 3; c++) {
+        const i = row + x * 3 + c;
+        const a = map[row + left * 3 + c];
+        const b = map[(sampleY * W + right) * 3 + c];
+        const light = (night ? [26, 19, 8] : [5, 3, 1])[c];
+        const walnut = mix(a, b, t) + light * glow + [15, 19, 24][c] * reflection;
+        map[i] = Math.round(mix(map[i], walnut * (1 - contact), blend));
+      }
+    }
+  }
+}
+
+// Replace the raised fittings and their shadows with the grain directly
+// above and below them. Leave the center seam intact in both lighting maps.
+function clearTail(map) {
+  for (const cx of [1363, 1389]) {
+    for (let y = 691; y <= 715; y++) {
+      for (let x = cx - 10; x <= cx + 10; x++) {
+        const radius = Math.hypot((x - cx) / 10, (y - 703) / 12);
+        const weight = smooth((1 - radius) / 0.35);
+        const i = (x + y * W) * 3;
+        for (let c = i; c < i + 3; c++) {
+          const grain = mix(
+            map[c - (y - 690) * W * 3],
+            map[c + (716 - y) * W * 3],
+            (y - 690) / 26,
+          );
+          map[c] = Math.round(mix(map[c], grain, weight));
+        }
+      }
+    }
+  }
+}
+
+// Set the two walnut circles flush with the board after sharpening. The
+// shared height keeps them steady as the lighting fades between exposures.
+async function tailInlays(night) {
+  const size = Math.round((7.6 * width) / W);
+  const top = Math.round((701 * height) / H - size / 2);
+  return Promise.all(
+    [58, 289].map(async (cx, side) => {
+      const patch = sharp('artwork/surfboard-inlays.webp')
+        .extract({ left: cx - 35, top: 20, width: 70, height: 70 })
+        .resize(size, size);
+      if (night) patch.linear([0.57, 0.62, 0.77], [1, 1, 3]);
+      const circle = Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 70 70"><circle cx="35" cy="35" r="33"/></svg>`,
+      );
+      const input = await patch
+        .composite([{ input: circle, blend: 'dest-in' }])
+        .png()
+        .toBuffer();
+      const x = 1374 + (side ? 12.6 : -12.6);
+      return { input, left: Math.round((x * width) / W - size / 2), top };
+    }),
+  );
+}
+
 // Clear the old jar and its reflection from both exposures. Sample along
 // the rails of the window so the grain and the light on the sill continue.
 function windowGlass(map) {
@@ -331,6 +448,25 @@ function windowGlass(map) {
       }
     }
   }
+}
+
+// The cup, coffee, felt and their contact shadows are rendered from the
+// same camera. Composite before downsampling so all four room sizes share
+// one footprint. Only the wisp of steam and moving highlight live in CSS.
+async function coffee(night) {
+  const view = night ? 'night' : 'day';
+  const input = await sharp(`artwork/coffee-${view}.webp`)
+    .resize(Math.round((100 * width) / W), Math.round((72 * height) / H), {
+      fit: 'fill',
+    })
+    .blur(0.78)
+    .png()
+    .toBuffer();
+  return {
+    input,
+    left: Math.round((925 * width) / W),
+    top: Math.round((487 * height) / H),
+  };
 }
 
 const honey = { left: 1186, top: 526, width: 24, height: 33 };
@@ -432,6 +568,9 @@ async function render(name) {
   if (info.width !== W || info.height !== H || info.channels !== 3)
     throw Error('Incompatible room projection');
   windowGlass(map);
+  clearTail(map);
+  clearMug(map, night);
+  clearDesktop(map, night);
   const scene = Buffer.alloc(width * height * 3);
   const stride = W * 3;
   for (let j = 0; j < height; j++) {
@@ -494,6 +633,13 @@ async function render(name) {
         Math.abs(x - honey.left) < 54
       )
         honeyShadow(x, y, night, scene, dest);
+      // The left curl of the rolled map touches the slab just before the lip.
+      if (x > 910 && x < 985 && y > 580 && y < 598) {
+        const shade =
+          1 - 0.42 * pool(x, y, 948, night ? 590 : 592, 12, 2.5);
+        for (let c = 0; c < 3; c++)
+          scene[dest + c] = Math.round(scene[dest + c] * shade);
+      }
       if (y >= 743) {
         floor(
           x,
@@ -513,7 +659,12 @@ async function render(name) {
     }
   }
   const room = await sharp(scene, { raw })
-    .composite([await honeyJar(night), await ziggy(night)])
+    .composite([
+      ...(await tailInlays(night)),
+      await coffee(night),
+      await honeyJar(night),
+      await ziggy(night),
+    ])
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 36" preserveAspectRatio="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -6 300 52" preserveAspectRatio="none">
   <defs>
     <linearGradient id="apron" x2="0" y2="1">
       <stop stop-color="#ffe1b6"/><stop offset=".19" stop-color="#f9c28f"/>
@@ -56,7 +56,44 @@
       <use href="#key"/><use href="#key" x="12"/><use href="#key" x="24"/>
     </g>
     <path id="edge" d="M3 23.4Q3.1 22.95 4.3 22.9H197.7Q199 22.95 199.15 23.5L198.7 28.8Q198.55 30.3 196.9 30.3H5.35Q3.45 30.3 3.36 28.65Z"/>
+    <linearGradient id="leather" x2=".87" y2=".46">
+      <stop stop-color="#925f37"/><stop offset=".16" stop-color="#4a2b1e"/>
+      <stop offset=".65" stop-color="#35251e"/><stop offset=".81" stop-color="#553322"/>
+      <stop offset=".94" stop-color="#714f3c"/><stop offset="1" stop-color="#503529"/>
+    </linearGradient>
+    <radialGradient id="shell" cx=".38" cy=".18" r=".84">
+      <stop stop-color="#fff8ec"/><stop offset=".42" stop-color="#f3d8ba"/>
+      <stop offset=".7" stop-color="#dfa982"/><stop offset=".87" stop-color="#b38061"/>
+      <stop offset="1" stop-color="#68422c"/>
+    </radialGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#a87b57"/><stop offset=".72" stop-color="#38221b"/><stop offset="1" stop-color="#29120b"/>
+    </linearGradient>
+    <filter id="cast" x="-40%" y="-80%" width="180%" height="260%">
+      <feGaussianBlur stdDeviation="2.5 1.55"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-80%" width="180%" height="260%">
+      <feGaussianBlur stdDeviation=".75 .45"/>
+    </filter>
+    <path id="mat" d="M-15.9 34.6 -10.4 11.5Q-10 10.8 -8.2 10.8H255Q257.2 10.8 257.6 11.7L265 34.5Q265.6 36 262.2 36H-13Q-16.3 36 -15.9 34.6Z"/>
   </defs>
+  <!-- The leather pad, keyboard and mouse share one plane and move together. -->
+  <use href="#mat" transform="translate(2 3.2)" fill="#220d05" opacity=".71" filter="url(#cast)"/>
+  <use href="#mat" y="2" fill="#1e100a"/>
+  <use href="#mat" y=".9" fill="#3c2112"/>
+  <use href="#mat" fill="url(#leather)" stroke="#d99663" stroke-opacity=".46" stroke-width=".48"/>
+  <path d="M-14 34  -8.6 11.8H256L263.1 34.4H-13.9Z" fill="none" stroke="#ffc58e" stroke-opacity=".38" stroke-dasharray="1.6 1" stroke-width=".35"/>
+  <path d="M2 24H202V34H3Z" fill="#130904" opacity=".94" filter="url(#cast)"/>
+  <g transform="translate(234 19)">
+    <ellipse cx="3" cy="9.4" rx="19.7" ry="4" opacity=".8" fill="#190a05" filter="url(#cast)"/>
+    <ellipse cy="10.1" rx="15.8" ry="2.4" opacity=".85" fill="#110907" filter="url(#soft)"/>
+    <path d="M-16.5 .1Q-17.2 11.2 0 11.4Q16.6 11.2 16.5 1Z" fill="url(#base)"/>
+    <path d="M-17.2 .1C-17.4 -5.4 -11.8 -10.5 -.9 -10.6C8.8 -10.7 17 -6.4 17 -.8C17 6.6 10.1 9.3 .3 9.4C-8.2 9.4 -16.9 7.1 -17.2 .1Z" fill="url(#shell)"/>
+    <path d="M-16.9 1.8C-14.6 10.5 9.8 12.5 15.9 3.4" fill="none" stroke="#ffdfb9" stroke-width=".65" opacity=".44"/>
+    <path d="M-1 -10.5 -.66 -5.3" stroke="#976541" stroke-width=".5" opacity=".75"/>
+    <path d="M-13 -4.6Q-11.7 -6.8 -9.5 -7.3L-6.6 -7.4Q-9 -5.8 -9.9 -4.4Z" fill="#fff" opacity=".82" filter="url(#soft)"/>
+    <path d="M2 -9.7 Q9.4 -9 13 -5" fill="none" stroke="#ffedd5" stroke-width=".8" opacity=".76"/>
+  </g>
   <!-- Shallow wrist-facing edge and the recessed switch plate. -->
   <path d="M3.4 25H198.8L198.2 31Q198.1 33 195.8 33H6Q3.8 33 3.7 31Z" fill="#2a1209"/>
   <use href="#edge" fill="url(#apron)"/>

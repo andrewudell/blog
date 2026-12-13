@@ -81,7 +81,7 @@ export function useLighting() {
 }
 
 // A short burst in a damped delay loop models a plucked open guitar string.
-function pluck(ctx: AudioContext, frequency: number) {
+function pluck(ctx: AudioContext, frequency: number, time: number) {
   const rate = ctx.sampleRate;
   const clip = ctx.createBuffer(1, Math.round(rate * 1.7), rate);
   const wave = clip.getChannelData(0);
@@ -95,11 +95,10 @@ function pluck(ctx: AudioContext, frequency: number) {
   const tone = ctx.createBiquadFilter();
   tone.frequency.value = 2800;
   source.connect(tone).connect(level).connect(ctx.destination);
-  const t = ctx.currentTime;
-  level.gain.setValueAtTime(0, t);
-  level.gain.linearRampToValueAtTime(0.18, t + 0.004);
-  level.gain.exponentialRampToValueAtTime(0.0001, t + 1.65);
-  source.start();
+  level.gain.setValueAtTime(0, time);
+  level.gain.linearRampToValueAtTime(0.18, time + 0.004);
+  level.gain.exponentialRampToValueAtTime(0.0001, time + 1.65);
+  source.start(time);
 }
 
 // Low E to high E, viewed from the front. Widths are in the SVG's viewBox.
@@ -115,15 +114,19 @@ export function useGuitar() {
   const [sound, setSound] = useState(true);
   const audio = useRef<AudioContext | null>(null);
   const last = useRef(-1);
-  const crossed = useRef(0);
+  const played = useRef(strings.map(() => -Infinity));
+
+  function context() {
+    if (!window.AudioContext) return null;
+    return (audio.current ??= new AudioContext());
+  }
+
   useEffect(() => {
-    // Browsers require a user gesture before they allow sound.
+    // A fresh visit may require a gesture. Keep trying if playback was
+    // suspended by the browser (for example, after switching tabs).
     function unlock() {
-      if (!window.AudioContext) return;
-      const ctx = (audio.current ??= new AudioContext());
-      if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
+      const ctx = context();
+      if (ctx && ctx.state !== 'running') void ctx.resume().catch(() => {});
     }
     window.addEventListener('pointerdown', unlock);
     window.addEventListener('keydown', unlock);
@@ -150,27 +153,33 @@ export function useGuitar() {
     const index = Math.round(
       clamp(0.5 + (x - 0.5) / spread) * (strings.length - 1),
     );
-    if (index === last.current) return;
+    const previous = last.current;
+    if (index === previous) return;
     last.current = index;
-    const string = neck.querySelectorAll('line')[index];
-    if (
+
+    // A quick sweep can skip several wires between pointer events. Walk
+    // through them in order and debounce each string independently.
+    const step = index > previous ? 1 : -1;
+    const first = previous < 0 ? index : previous + step;
+    const wires = neck.querySelectorAll('line');
+    const animate =
       !event.currentTarget.closest('.still') &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-      string?.animate(
-        [{ transform: 'translateX(-1px)' }, { transform: 'translateX(1px)' }],
-        { duration: 26, iterations: 6, direction: 'alternate' },
-      );
-    const ctx = audio.current;
-    if (
-      !sound ||
-      !ctx ||
-      ctx.state !== 'running' ||
-      performance.now() - crossed.current < 32
-    )
-      return;
-    crossed.current = performance.now();
-    pluck(ctx, strings[index].hz);
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Start on hover when allowed. Never queue silent notes for a later click.
+    const ctx = sound ? context() : null;
+    const now = ctx?.currentTime ?? 0;
+    for (let i = first; i !== index + step; i += step) {
+      if (animate)
+        wires[i]?.animate(
+          [{ transform: 'translateX(-1px)' }, { transform: 'translateX(1px)' }],
+          { duration: 26, iterations: 6, direction: 'alternate' },
+        );
+      if (ctx?.state !== 'running') continue;
+      const time = now + Math.abs(i - first) * 0.012;
+      if (time - played.current[i] < 0.05) continue;
+      played.current[i] = time;
+      pluck(ctx, strings[i].hz, time);
+    }
   }
   return {
     sound,

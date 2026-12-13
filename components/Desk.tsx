@@ -29,9 +29,9 @@ const objects: [string, string, number, number, number, number][] = [
   ['About me', '/about', 39.1, 32, 20.6, 17.1],
   ['Blog posts', '/writing', 33.0, 53.35, 7.55, 6.25],
   ['Go-cart', '/projects#gocart', 82.35, 69.2, 17.25, 18.4],
-  ['Investments', '/investments', 64.4, 51.9, 7.8, 3],
-  ['Guestbook', '/guestbook', 64.6, 48.5, 9.8, 3.4],
-  ['Contact', '/contact', 45.4, 56.9, 7.2, 2.9],
+  ['Investments', '/investments', 64.4, 52.1, 9.85, 2.7],
+  ['Guestbook', '/guestbook', 64.6, 49.85, 9.8, 2.25],
+  ['Contact', '/contact', 65.03, 47.63, 7.58, 2.22],
   ['Places', '/places', 59.2, 56.1, 12.7, 3.9],
   ['Books', '/books', 26.57, 18.79, 5.41, 7.65],
   ['Guitar', '/projects#guitar', 90.9, 4.4, 8.1, 41.5],
@@ -241,7 +241,7 @@ export default function Desk({ covered }: { covered: boolean }) {
         <div
           className="room-light"
           role="img"
-          aria-label="A walnut desk and chair on a blue and cream rug. A small jar of honey sits beside the journals. Ziggy sleeps with her chin on the rim of a green dog bed under the windowsill. A striped wooden go-cart sits below a guitar on the wall. A paper lamp, books, art and a surfboard surround the desk."
+          aria-label="A walnut desk and chair on a blue and cream rug. A pair of glasses rests beside the notepad. A sealed envelope rests on the journals beside a small jar of honey. Ziggy sleeps with her chin on the rim of a green dog bed under the windowsill. A striped wooden go-cart sits below a guitar on the wall. A paper lamp, books, art and a surfboard surround the desk."
         >
           <div className="night" />
           <div aria-hidden="true" className="shelf-wall" />

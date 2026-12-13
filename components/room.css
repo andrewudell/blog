@@ -1,3 +1,28 @@
+/* Choose one resolution for the whole scene, including every local sample
+   (lighting masks, surfboard, mug and miniature). The scene is constrained
+   by both viewport dimensions. Keep the compact textures on phones. */
+.room {
+  --day-view: url(/desk.webp);
+  --night-view: url(/evening.webp);
+}
+@media (min-width: 1585px) and (min-height: 991px),
+  (min-resolution: 1.25dppx) and (min-width: 1250px) and (min-height: 780px),
+  (min-resolution: 1.5dppx) and (min-width: 1040px) and (min-height: 650px),
+  (min-resolution: 2dppx) and (min-width: 780px) and (min-height: 487px),
+  (min-resolution: 3dppx) and (min-width: 540px) and (min-height: 338px) {
+  .room {
+    --day-view: url(/desk-hd.webp);
+    --night-view: url(/evening-hd.webp);
+  }
+}
+.room-light {
+  background: var(--day-view) center / 100% 100% no-repeat;
+}
+.night {
+  position: absolute;
+  inset: 0;
+  background: var(--night-view) center / 100% 100% no-repeat;
+}
 /* Each prop is registered to the full 8:5 photograph, in both light states. */
 .room-light,
 .life {
@@ -9,6 +34,12 @@
 .room-light,
 .artwork,
 .branches,
+.monitor-power,
+.cup,
+.keyboard,
+.journals,
+.hardware,
+.saver::after,
 .miniature img,
 .miniature svg,
 .kart img,
@@ -43,7 +74,7 @@
 .bulb::after {
   content: '';
   clip-path: var(--profile);
-  background: url(/desk.webp) center / 100% 100% no-repeat;
+  background: var(--day-view) center / 100% 100% no-repeat;
 }
 .bulb::before {
   filter: brightness(1.11) saturate(0.91);
@@ -58,28 +89,48 @@
   background: var(--shade);
 }
 .bulb[data-lit='false']::before {
-  background-image: url(/evening.webp);
+  background-image: var(--night-view);
   filter: grayscale(0.94) sepia(0.52) brightness(1.74);
 }
 .bulb[data-lit='false']::after {
   background: none;
 }
+/* Raise just the paper shade in front of the shelf. Its wire legs stay
+   on the floor in both views, and the lower seam is the pivot. */
+.akari::before,
+.akari::after {
+  transform-origin: 18.9% 74.4%;
+  transform: scale(1.095, 1.215);
+}
+.akari[data-lit='false'] {
+  opacity: 1;
+}
+.akari[data-lit='false']::before {
+  filter: grayscale(calc(0.94 - var(--dark) * 0.94))
+    sepia(calc(0.52 - var(--dark) * 0.52))
+    brightness(calc(1.74 - var(--dark) * 0.74));
+}
 .akari {
   --profile: polygon(
-    16.1% 30.65%,
-    19% 30.3%,
-    21.72% 30.6%,
-    21.53% 44%,
+    16.05% 30.51%,
+    18.97% 30.22%,
+    21.84% 30.56%,
+    21.56% 31.1%,
+    21.59% 40.6%,
+    21.38% 47.2%,
     21% 53.7%,
-    21.63% 74%,
-    18.5% 74.4%,
-    16.2% 73.65%,
-    16.8% 54%,
-    16.2% 40%
+    21.18% 62.9%,
+    21.68% 73.85%,
+    18.3% 74.36%,
+    16.18% 73.6%,
+    16.6% 63%,
+    16.79% 54%,
+    16.3% 42%,
+    16.18% 31%
   );
   --spill:
     radial-gradient(
-      ellipse 14% 42% at 19% 54%,
+      ellipse 14% 44% at 19% 49%,
       #ffbc698c,
       #ff963e28 52%,
       transparent 95%
@@ -143,7 +194,7 @@
       rgb(8 18 52 / calc(var(--dark) * 0.58)),
       rgb(16 17 34 / calc(var(--dark) * 0.6))
     ),
-    url(/desk.webp);
+    var(--day-view);
 }
 .desk-menu > div button:disabled {
   color: #665e54;
@@ -168,6 +219,7 @@
 .object:focus-visible {
   --light-up: 1;
 }
+.object.disc,
 .object:has(.artwork),
 .object[href='/books'],
 .object[href='/writing'],
@@ -189,6 +241,8 @@
 }
 .object:is(
     :has(.artwork),
+    .disc,
+    .sculpture,
     [href='/books'],
     [href='/writing'],
     .cabin,
@@ -201,28 +255,28 @@
   --shape: polygon(
     45% 0%,
     54% 3%,
-    67% 9%,
-    79% 17%,
-    88% 27%,
-    94% 39%,
-    98% 55%,
-    97% 71%,
-    93% 84%,
-    86% 95%,
+    67% 10%,
+    79% 19%,
+    88% 31%,
+    94% 44%,
+    98% 61%,
+    97% 75%,
+    93% 86%,
+    86% 96%,
     80% 100%,
-    61% 93%,
+    61% 94%,
     42% 100%,
-    33% 94%,
-    22% 83%,
-    17% 72%,
-    38% 50%,
-    35% 49%,
-    5% 51%,
-    1% 36%,
-    3% 28%,
-    10% 20%,
-    20% 12%,
-    32% 5%
+    33% 95%,
+    22% 85%,
+    17% 76%,
+    38% 57%,
+    35% 56%,
+    5% 57%,
+    1% 41%,
+    3% 32%,
+    10% 23%,
+    20% 14%,
+    32% 6%
   );
 }
 .object[href='/projects#guitar'] {
@@ -277,26 +331,8 @@
 .object.honey {
   --shape: inset(16% 25% 9% 25% round 0.45cqw);
 }
-.object.sculpture {
-  --shape: polygon(
-    25% 5%,
-    34% 1%,
-    34% 46%,
-    39% 47%,
-    41% 76%,
-    68% 91%,
-    85% 90%,
-    85% 98%,
-    8% 98%,
-    8% 91%,
-    37% 91%,
-    21% 76%,
-    21% 46%,
-    25% 46%
-  );
-}
 .object.lamp {
-  --shape: polygon(2% 1%, 98% 1%, 87% 45%, 98% 85%, 3% 84%, 14% 48%);
+  --shape: polygon(2% 1%, 98% 1%, 86% 48%, 96% 87%, 5% 86%, 13% 48%);
 }
 .object.pendant {
   --shape: polygon(
@@ -313,18 +349,120 @@
   );
 }
 
-/* Continue the wall above the shelf behind the narrower book spines. */
+/* Extend only the nose above the chair, keeping the rails and tail anchored. */
+.board-tip {
+  position: absolute;
+  left: 79.5%;
+  top: 9%;
+  width: 11.25%;
+  height: 38.45%;
+  mask-image:
+    linear-gradient(90deg, transparent, black 14%, black 89%, transparent),
+    linear-gradient(transparent, black 7%, black 91%, transparent);
+  mask-composite: intersect;
+}
+.board-tip::before,
+.board-tip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--day-view) -79.5cqw -14.75cqw / 100cqw 82cqw;
+}
+.board-tip::after {
+  background-image: var(--night-view);
+  opacity: var(--dark);
+  transition: opacity 0.85s ease;
+}
+
+/* Isolate William’s miniature from the room exposures and sit it on the walnut. */
+.wood-study {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(0.09cqw 0.14cqw 0.07cqw #43180780)
+    brightness(calc(1 + var(--light-up, 0) * 0.28));
+  transition: filter 180ms ease-out;
+}
+.wood-study::before,
+.wood-study::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--day-view) -28.66cqw -8.59cqw / 100cqw 62.69cqw;
+  clip-path: polygon(
+    22% 1%,
+    26% 0%,
+    32% 1%,
+    33% 44%,
+    41% 45%,
+    42% 66%,
+    47% 83%,
+    53% 87%,
+    66% 89%,
+    72% 91%,
+    98% 91%,
+    98% 98%,
+    73% 98%,
+    72% 100%,
+    49% 100%,
+    49% 98%,
+    2% 98%,
+    2% 91%,
+    35% 91%,
+    26% 86%,
+    21% 79%,
+    17% 65%,
+    16% 45%,
+    22% 44%
+  );
+}
+.wood-study::after {
+  background-image: var(--night-view);
+  opacity: var(--dark);
+  transition: opacity 0.85s ease;
+}
+.sculpture {
+  background: radial-gradient(
+    ellipse 69% 4.8% at 55% 98%,
+    #27110abc,
+    transparent
+  );
+}
+
+/* Reflected light reaches the nearby objects even when the room is dark. */
+.scene:has(.akari[data-lit='true']) {
+  --floor-light: var(--dark);
+}
+.scene:has(.poulsen[data-lit='true']) {
+  --ceiling-light: var(--dark);
+}
+.shelf-glow {
+  left: 14%;
+  top: 14%;
+  width: 22%;
+  height: 24%;
+  background: radial-gradient(
+    ellipse closest-side at 38% 64%,
+    #ff9e4754,
+    #ff8f2f1f 64%,
+    transparent
+  );
+  mix-blend-mode: screen;
+  opacity: var(--floor-light, 0);
+  transition: opacity 0.55s ease;
+}
+/* Continue the wall behind the rearranged shelf. */
 .shelf-wall {
   position: absolute;
   pointer-events: none;
   left: 19.3%;
-  width: 9.65%;
-  top: 15.55%;
-  height: 10.81%;
+  width: 14.35%;
+  top: 11.98%;
+  height: 14.38%;
   background: linear-gradient(100deg, #ffc481, #eba15b 48%, #bf753d 95%);
   mask-image:
-    linear-gradient(to right, transparent, black 14%, black 93%, transparent),
-    linear-gradient(to bottom, transparent, black 15%, black);
+    linear-gradient(to right, transparent, black 10%, black 88%, transparent),
+    linear-gradient(to bottom, transparent, black 12%, black);
   mask-composite: intersect;
 }
 .shelf-wall::before,
@@ -332,36 +470,75 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-position: -35cqw -17.45cqw;
-  background-size: 220cqw 120cqw;
+  background-position: -50cqw -14.7cqw;
+  background-size: 320cqw 120cqw;
 }
 .shelf-wall::before {
-  background-image: url(/desk.webp);
-  mask-image: linear-gradient(90deg, #0009, #0003);
+  background-image: var(--day-view);
+  mask-image: linear-gradient(90deg, #0002, #0003);
 }
 .shelf-wall::after {
   background-image:
-    linear-gradient(90deg, #3b405c55, #433d50ec), url(/evening.webp);
+    linear-gradient(90deg, #3b405c55, #433d50ec), var(--night-view);
   background-position:
     0 0,
-    -35cqw -17.45cqw;
+    -50cqw -14.7cqw;
   background-size:
     cover,
-    220cqw 120cqw;
+    320cqw 120cqw;
   opacity: var(--dark);
   transition: opacity 0.85s ease;
 }
 .writing-pad {
   pointer-events: none;
   filter: brightness(calc(1 - var(--dark) * 0.21))
-    drop-shadow(0.12cqw 0.19cqw 0.14cqw #301000a1);
+    drop-shadow(0.02cqw 0.07cqw 0.065cqw #210901b8)
+    drop-shadow(0.16cqw 0.19cqw 0.14cqw #301000a1);
+}
+.disc {
+  left: 22.38%;
+  width: 3.81%;
+  top: 24.4%;
+  height: 2%;
+}
+.jewel-case {
+  transform-origin: bottom center;
+  filter: brightness(
+      calc(0.94 - var(--dark) * 0.45 + var(--floor-light, 0) * 0.23)
+    )
+    sepia(calc(0.17 + var(--floor-light, 0) * 0.22))
+    drop-shadow(0.1cqw 0.14cqw 0.08cqw #34160396)
+    drop-shadow(0.36cqw 0.09cqw 0.33cqw #36140069);
+  transition: filter 0.85s ease;
+}
+.gallery-disc {
+  width: min(90vw, 65svh, 540px);
+}
+.gallery-disc .exhibit-image {
+  padding: 4%;
+  background: #ebdfcb;
+}
+.gallery-disc img {
+  filter: drop-shadow(2px 6px 5px #29150c59);
+}
+.object[href='/books']::before {
+  content: '';
+  position: absolute;
+  inset: 96% -2% -4% -2%;
+  background: radial-gradient(ellipse, #351407df 12%, transparent 72%);
+  pointer-events: none;
 }
 .bindings {
   pointer-events: none;
-  filter: brightness(calc(1 - var(--dark) * 0.52))
-    sepia(calc(0.16 + var(--dark) * 0.12))
-    drop-shadow(0.1cqw 0.1cqw 0.12cqw #29150585)
-    drop-shadow(0.43cqw 0.05cqw 0.36cqw #5023086b);
+  filter: brightness(
+      calc(
+        1 - var(--dark) * 0.49 + var(--floor-light, 0) * 0.16 +
+          var(--ceiling-light, 0) * 0.08
+      )
+    )
+    sepia(calc(var(--floor-light, 0) * 0.23))
+    drop-shadow(0.06cqw 0.08cqw 0.07cqw #24140980)
+    drop-shadow(0.5cqw 0.08cqw 0.38cqw #41170573);
   transition: filter 0.85s ease;
 }
 /* Real print textures set inside bevelled, matching walnut frames. */
@@ -372,12 +549,16 @@
   border-color: #864216 #692d0d #522106 #a75a25;
   background: #6e3513;
   border-radius: 0.06cqw;
+  border-top-color: rgb(173 96 40 / calc(1 - var(--dark) * 0.42));
+  border-left-color: rgb(199 119 51 / calc(1 - var(--dark) * 0.58));
   box-shadow:
     0 0 0.06cqw 0.06cqw #421c09,
     inset 0 0 0.22cqw #ffdc8a,
     0.12cqw 0.27cqw 0.35cqw #3013037d,
     0.35cqw 0.46cqw 1cqw #521f0840;
-  filter: brightness(calc(1 - 0.32 * var(--dark)))
+  filter: brightness(
+      calc(1 - 0.32 * var(--dark) + var(--ceiling-light, 0) * 0.14)
+    )
     saturate(calc(1 - 0.18 * var(--dark)));
 }
 .artwork::after {
@@ -390,21 +571,54 @@
   box-shadow: inset 0.12cqw 0.16cqw 0.38cqw #35150399;
 }
 .nevelson .artwork {
-  /* The museum photograph includes a margin of wall and floor. */
-  background: #161514 url(/nevelson.jpg) center 45% / 140% auto no-repeat;
-  border: none;
-  border-radius: 0;
-  filter: brightness(calc(1.28 - 0.14 * var(--dark))) sepia(0.2);
+  /* Floating walnut surround with a recessed black liner. */
+  border-width: 0.23cqw;
+  background: #1b100a;
   box-shadow:
-    inset 0.08cqw 0.08cqw 0.1cqw #fff2c833,
-    0.14cqw 0.14cqw #24211e,
-    0.25cqw 0.25cqw #181715,
-    0.36cqw 0.36cqw #12100f,
-    0.46cqw 0.48cqw 0.24cqw #31170899,
-    0.8cqw 0.88cqw 0.92cqw #33130478;
+    0 0 0 0.055cqw #411e0c,
+    inset 0.1cqw 0.1cqw 0.2cqw #070401,
+    0.12cqw 0.16cqw 0.07cqw #30190e,
+    0.25cqw 0.34cqw 0.21cqw #240f079c,
+    0.66cqw 0.72cqw 0.8cqw #39160875;
+  filter: brightness(
+    calc(1 - 0.25 * var(--dark) + var(--ceiling-light, 0) * 0.12)
+  );
+}
+.nevelson .artwork::before,
+.nevelson .artwork::after {
+  content: '';
+  position: absolute;
+  inset: 0.14cqw;
+}
+/* Exclude the gallery wall and floor around the relief. */
+.nevelson .artwork::before {
+  background: #181414 url(/nevelson.jpg) center 43% / 140% 120% no-repeat;
+  filter: brightness(1.36) contrast(1.09) sepia(0.42);
+  box-shadow: 0.08cqw 0.1cqw 0.08cqw #050303;
 }
 .nevelson .artwork::after {
-  background: linear-gradient(125deg, #ffbc7314, transparent 55%, #140a0540);
+  /* The eight columns and five rows catch light along their left and top edges. */
+  background:
+    linear-gradient(124deg, #ffb36c26, transparent 39%, #200b0538),
+    linear-gradient(
+        90deg,
+        #fbd39b4a 0%,
+        transparent 6%,
+        #1509026b 11%,
+        transparent 36%
+      )
+      left top / 12.5% 90% repeat-x,
+    linear-gradient(
+        180deg,
+        #f5c39337,
+        transparent 5%,
+        #08050680 10%,
+        transparent 37%
+      )
+      left top / 100% 18% repeat-y;
+  box-shadow:
+    inset 0.09cqw 0.09cqw 0.18cqw #0e080689,
+    inset 0 -0.08cqw 0.12cqw #0c050591;
 }
 .leaves {
   --print: url(/leaves.jpg);
@@ -421,9 +635,20 @@
   position: absolute;
   pointer-events: none;
 }
+.monitor-power {
+  left: 39.1414%;
+  top: 48.4848%;
+  width: 9.4697%;
+  height: 25.2525%;
+  background: url(/monitor-power.svg) center / contain no-repeat;
+  filter: brightness(
+      calc(0.91 - var(--dark) * 0.56 + var(--floor-light, 0) * 0.08)
+    )
+    blur(0.022cqw);
+}
 .miniature {
   width: 5.25%;
-  left: 26.2%;
+  left: 25.45%;
   top: 52.4%;
 }
 .miniature img,
@@ -437,15 +662,18 @@
   content: '';
   position: absolute;
   inset: 69% -1% -4% 3%;
-  background: radial-gradient(ellipse, #2c1007ab, transparent 72%);
+  background:
+    radial-gradient(ellipse 13% 20% at 86% 65%, #1e080595, transparent),
+    radial-gradient(ellipse 34% 19% at 30% 46%, #301004ac, transparent),
+    radial-gradient(ellipse, #2c1007ab, transparent 72%);
   rotate: 4deg;
 }
 .miniature svg {
   position: absolute;
   inset: 0;
   width: 100%;
-  opacity: var(--dark);
-  filter: drop-shadow(0 0 0.22cqw #ffaa23) drop-shadow(0 0 0.45cqw #ff9100);
+  opacity: calc(var(--dark) * 0.38);
+  filter: drop-shadow(0 0 0.1cqw #ffa74b80);
 }
 .gallery-cabin .exhibit-image {
   background: radial-gradient(at 20% 24%, #fff4d9, #c0996b);
@@ -466,7 +694,11 @@
 .kart::before {
   inset: 64% 0 -7%;
   rotate: -6deg;
-  background: radial-gradient(ellipse, #180906d4 15%, transparent 70%);
+  background:
+    radial-gradient(ellipse 13% 16% at 54% 80%, #170903f5, transparent),
+    radial-gradient(ellipse 14% 21% at 15% 38%, #170903d1, transparent),
+    radial-gradient(ellipse 14% 18% at 87% 30%, #170903ed, transparent),
+    radial-gradient(ellipse, #180906de 23%, transparent 71%);
 }
 .kart img {
   filter: brightness(calc(0.96 - var(--dark) * 0.16))
@@ -490,6 +722,39 @@
 .strings line:nth-child(-n + 3) {
   stroke: #c8ab84df;
 }
+/* In focus on the walnut surface. These shapes resolve at the device's
+   native scale, including the letterforms on the journals. */
+.keyboard {
+  left: 41.66667%;
+  top: 53.23232%;
+  width: 12.75253%;
+  height: 3.63636%;
+  background: url(/keyboard.svg) center / 100% 100% no-repeat;
+  filter: brightness(calc(0.955 - var(--dark) * 0.05))
+    drop-shadow(0.04cqw 0.08cqw 0.065cqw #1d080684);
+}
+.journals {
+  left: 64.394%;
+  top: 48.485%;
+  width: 10.101%;
+  height: 6.263%;
+  background: url(/journals.svg) center / 100% 100% no-repeat;
+  filter: brightness(
+    calc(1 - var(--dark) * 0.26 + var(--ceiling-light, 0) * 0.1)
+  );
+}
+.cup {
+  position: absolute;
+  z-index: 2;
+  width: 4.4192%;
+  height: 5.8586%;
+  left: 58.7121%;
+  top: 50.255%;
+  background: url(/ceramic.svg) center / 100% 100% no-repeat;
+  filter: drop-shadow(0.1cqw 0.12cqw 0.08cqw #15080070)
+    brightness(calc(1 - var(--dark) * 0.12 + var(--ceiling-light, 0) * 0.08));
+}
+
 /* Keep the cup, felt and steam on the same plane behind the map. */
 .coffee {
   inset: 0;
@@ -500,7 +765,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url(/desk.webp) center / 100% 100% no-repeat;
+  background: var(--day-view) center / 100% 100% no-repeat;
   mask-image:
     radial-gradient(
       ellipse 1.96% 1.62% at 60.29% 50.95%,
@@ -525,27 +790,30 @@
   clip-path: inset(49.86% 36% 43.72% 58%);
 }
 .coffee::after {
-  background-image: url(/evening.webp);
+  background-image: var(--night-view);
   opacity: var(--dark);
 }
 .coffee .coaster,
 .coffee .steam,
 .coffee .glaze {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
 }
 .coffee .coaster {
+  z-index: 1;
   width: 4.45%;
   left: 58.03%;
   top: 54.96%;
-  filter: drop-shadow(0 0.08cqw 0.09cqw #261404aa);
+  filter: drop-shadow(0 0.055cqw 0.055cqw #261404df)
+    drop-shadow(0.22cqw 0.18cqw 0.14cqw #310e0096)
+    brightness(calc(0.93 - var(--dark) * 0.21));
 }
 /* Sample adjacent walnut in the thin strip below the felt. */
 .life::before {
   content: '';
   position: absolute;
   inset: 54.85% 33.5% 43.68% 62.2%;
-  background: url(/desk.webp) -62.2cqw -34.28cqw / 100cqw 62.5cqw no-repeat;
+  background: var(--day-view) -62.2cqw -34.28cqw / 100cqw 62.5cqw no-repeat;
   translate: -4.1cqw 0;
   mask-image: radial-gradient(
     ellipse 49% 64% at 50% 67%,
@@ -595,27 +863,65 @@
   }
 }
 .saver {
-  left: 39.35%;
-  top: 32.5%;
-  width: 19.96%;
-  height: 16.23%;
+  left: 39.34%;
+  top: 32.45%;
+  width: 20.02%;
+  height: 16.46%;
   overflow: hidden;
+  border-radius: 0.11cqw;
+  background: #23392f;
+}
+/* A grazing reflection of the window, well clear of the name. */
+.saver::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      101deg,
+      transparent 2%,
+      #ffe6aa18 2.6%,
+      #ffd4970e 8%,
+      transparent 8.7%,
+      transparent 10%,
+      #fff1ce15 10.8%,
+      transparent 16%
+    ),
+    radial-gradient(ellipse 55% 94% at -12% 9%, #b5dcff37, transparent);
+  opacity: calc(0.53 - var(--dark) * 0.42);
+}
+.hardware {
+  left: 90.9%;
+  top: 4.4%;
+  height: 41.5%;
+  width: 8.1%;
   mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 3% 1% at 42% 68%, #ffe0a3, transparent),
+    radial-gradient(ellipse 2% 0.82% at 62% 80%, #ffd698, transparent),
+    radial-gradient(ellipse 8% 0.55% at 49% 84.5%, #ffda90b3, transparent),
+    radial-gradient(ellipse 4% 1% at 42% 8%, #fff2be, transparent),
+    radial-gradient(ellipse 3% 0.85% at 35.6% 18.7%, #fff2bf, transparent);
+  opacity: calc(0.86 - 0.71 * var(--dark) + var(--ceiling-light, 0) * 0.23);
 }
 .saver i {
   position: absolute;
-  inset: -58% -35%;
-  background: radial-gradient(ellipse closest-side, #26bcdf77, transparent);
-  animation: drift 18s ease-in-out infinite alternate;
-  transform: translate(-42%, -25%) rotate(-27deg) scaleY(0.36);
-}
-.saver i + i {
-  background: radial-gradient(ellipse closest-side, #ff8c3269, transparent);
-  animation: drift 24s -18s ease-in-out infinite alternate-reverse;
+  inset: -8% -6%;
+  background:
+    radial-gradient(ellipse 56% 50%, #05161054, transparent),
+    linear-gradient(#06160e16, #0d181626),
+    url(/liquid.avif) center / cover;
+  animation: drift 24s ease-in-out infinite alternate;
 }
 @keyframes drift {
+  from {
+    transform: translate(-3%, 1%) scale(1.015);
+  }
+  48% {
+    transform: translate(0.5%, -3%) scale(1.05) rotate(-1.5deg);
+  }
   to {
-    transform: translate(31%, 24%) rotate(-38deg) scaleY(0.22);
+    transform: translate(3%, 1.3%) scale(1.01) rotate(0.5deg);
   }
 }
 .branches {
@@ -1071,7 +1377,7 @@
   .room::before {
     background:
       linear-gradient(180deg, #091e24d4, #0d2d35c9),
-      url(/desk.webp) center/cover;
+      var(--day-view) center/cover;
   }
 }
 .room.still .object::after,
@@ -1124,4 +1430,22 @@
 }
 .reading[data-kind='books'] .byline {
   margin-bottom: clamp(16px, 2.5svh, 28px);
+}
+
+/* Extend the small shelf touch targets away from their shared edge. */
+@media (pointer: coarse) {
+  .object.disc::after,
+  .object[href='/books']::after {
+    content: '';
+    pointer-events: auto;
+    background: none;
+    backdrop-filter: none;
+    clip-path: none;
+  }
+  .object.disc::after {
+    inset: -9px 0 -6px -10px;
+  }
+  .object[href='/books']::after {
+    inset: -4px -8px -5px 0;
+  }
 }

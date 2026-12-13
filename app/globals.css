@@ -34,7 +34,7 @@ body {
   content: '';
   position: absolute;
   inset: -45px;
-  background: center/cover url(/desk.webp);
+  background: center/cover var(--day-view);
   filter: blur(38px) brightness(0.46);
   z-index: -1;
 }
@@ -74,10 +74,10 @@ body {
   height: 8.3%;
 }
 .lamp {
-  left: 16%;
-  top: 30%;
-  width: 5.8%;
-  height: 52%;
+  left: 15.69%;
+  top: 20.7%;
+  width: 6.55%;
+  height: 61.5%;
 }
 /* Center the group on the monitor, with equal gaps and a shared centerline. */
 .kelly,
@@ -100,16 +100,16 @@ body {
   width: 7.3%;
 }
 .cabin {
-  left: 25.7%;
+  left: 24.95%;
   top: 51.2%;
   width: 6.4%;
   height: 6.5%;
 }
 .sculpture {
-  left: 28.3%;
-  top: 13.4%;
-  width: 4.4%;
-  height: 13%;
+  left: 30.1%;
+  top: 42.9%;
+  width: 3.41%;
+  height: 12.63%;
 }
 .honey {
   left: 6.6%;
@@ -398,7 +398,7 @@ button.hypercard-button {
   .room::before {
     background:
       linear-gradient(#112e33, transparent),
-      url(/desk.webp) center/cover;
+      var(--day-view) center/cover;
     filter: blur(45px) brightness(0.48);
   }
   .desk-intro {

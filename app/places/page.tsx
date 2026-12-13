@@ -1,8 +1,13 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import styles from './places.module.css';
 
 export const metadata = {
   title: 'Places | Andrew Udell',
 };
+
+// Include the local map in the static HTML so pins and geography arrive together.
+const atlas = readFileSync(join(process.cwd(), 'public', 'atlas.svg'), 'utf8');
 
 // Pin positions in the 1000 × 590 Albers projection of atlas.svg.
 const places = [
@@ -14,13 +19,13 @@ const places = [
   },
   {
     name: 'San Francisco',
-    note: 'I lived in SF on and off for eight years.',
+    note: 'I lived in SF on and off for eight years. Loved it there, but happy to be back in NYC for now.',
     x: 111,
     y: 254,
   },
   {
     name: 'The Mountain School',
-    note: 'In high school, I spent a semester in Vershire, Vermont. It was a formative experience for me, and I’m always down to talk about it at length.',
+    note: 'In high school, I spent a semester at the Mountain School in Vershire, Vermont. It was a formative experience for me, academically and socially!',
     x: 836,
     y: 147,
     url: 'https://www.mountainschool.org/',
@@ -31,39 +36,46 @@ export default function Places() {
   return (
     <main>
       <h1>Places</h1>
-      <ol className={styles.atlas}>
-        {places.map(({ name, note, x, y, url }, i) => {
-          const title = (
-            <>
-              <span
-                aria-hidden="true"
-                className={styles.pin}
-                style={{ left: x / 10 + '%', top: y / 10 + 'cqw' }}
-              >
-                {i + 1}
-              </span>
-              <span className={styles.index} aria-hidden="true">
-                {i + 1}
-              </span>
-              {name}
-            </>
-          );
-          return (
-            <li key={name}>
-              <h2>
-                {url ? (
-                  <a href={url} target="_blank" rel="noopener noreferrer">
-                    {title}
-                  </a>
-                ) : (
-                  title
-                )}
-              </h2>
-              <p>{note}</p>
-            </li>
-          );
-        })}
-      </ol>
+      <div className={styles.atlas}>
+        <div
+          className={styles.map}
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: atlas }}
+        />
+        <ol>
+          {places.map(({ name, note, x, y, url }, i) => {
+            const title = (
+              <>
+                <span
+                  aria-hidden="true"
+                  className={styles.pin}
+                  style={{ left: x / 10 + '%', top: y / 10 + 'cqw' }}
+                >
+                  {i + 1}
+                </span>
+                <span className={styles.index} aria-hidden="true">
+                  {i + 1}
+                </span>
+                {name}
+              </>
+            );
+            return (
+              <li key={name}>
+                <h2>
+                  {url ? (
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {title}
+                    </a>
+                  ) : (
+                    title
+                  )}
+                </h2>
+                <p>{note}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </main>
   );
 }

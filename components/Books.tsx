@@ -30,6 +30,13 @@ const books = [
     width: 350,
     height: 475,
   },
+  {
+    id: 'a-little-life',
+    title: 'A Little Life',
+    author: 'Hanya Yanagihara',
+    width: 292,
+    height: 450,
+  },
 ];
 
 export default function Books() {
@@ -37,7 +44,10 @@ export default function Books() {
     <ul className={styles.books}>
       {books.map(({ id, title, author, width, height }) => (
         <li key={id}>
-          <div className={styles.cover}>
+          <div
+            className={styles.cover}
+            style={{ aspectRatio: width + ' / ' + height }}
+          >
             <Image
               src={'/books/' + id + '.jpg'}
               alt={title}

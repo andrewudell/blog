@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="620 480 150 250">
+  <defs>
+    <linearGradient id="ivory" x2=".84" y2="1">
+      <stop stop-color="#ffdfad"/>
+      <stop offset=".42" stop-color="#edc090"/>
+      <stop offset="1" stop-color="#ca9169"/>
+    </linearGradient>
+    <linearGradient id="rubber" x2=".88" y2=".38">
+      <stop stop-color="#23150f"/>
+      <stop offset=".22" stop-color="#664333"/>
+      <stop offset=".5" stop-color="#36221b"/>
+      <stop offset="1" stop-color="#1c110e"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.1"/></filter>
+    <g id="socket">
+      <path d="M-5 -6 Q-10 0 -5 6H5Q10 0 5 -6Z" fill="url(#ivory)" stroke="#90613e" stroke-width=".85"/>
+      <path d="M-2.9 -3.7v3.8m5.8 -3.5v3.2" stroke="#573728" stroke-width="1.25"/>
+      <path d="M-1.28 4V3a1.28 1.28 0 0 1 2.56 0v1Z" fill="#5d3925"/>
+    </g>
+    <!-- The slab occludes the middle of the cord. -->
+    <path id="cord" d="M746 487.1C746 501 729 506 725 520.7M719 610C716 655 713 714 677 714Q654 714 654 691"/>
+  </defs>
+  <g fill="#482516" filter="url(#soft)" opacity=".52">
+    <rect x="643" y="656" width="29" height="45" rx="3"/>
+    <use href="#cord" transform="translate(5 3)" stroke="#52270e" stroke-width="4" fill="none"/>
+  </g>
+  <rect x="641.5" y="654" width="27" height="44" rx="2.5" fill="#825038"/>
+  <rect x="640.5" y="653" width="26.5" height="43.4" rx="2.2" fill="url(#ivory)" stroke="#eec097" stroke-width=".8"/>
+  <path d="M641 694V655Q641 653 643 653H665" fill="none" stroke="#ffe5be"/>
+  <use href="#socket" x="654" y="664.5"/>
+  <use href="#socket" x="654" y="684.5"/>
+  <circle cx="654" cy="674.5" r="1" fill="#b27d58"/>
+  <path d="M653.4 674.9l1.2 -.8" stroke="#7d5037" stroke-width=".6"/>
+  <ellipse cx="657" cy="686" rx="7.5" ry="8.5" fill="#401a0a" opacity=".67" filter="url(#soft)"/>
+  <g fill="none">
+    <use href="#cord" stroke="#271914" stroke-width="2.9"/>
+    <use href="#cord" transform="translate(-.65 -.8)" stroke="#865d44" stroke-opacity=".72" stroke-width=".85"/>
+  </g>
+  <rect x="651.4" y="688" width="5.2" height="7" rx="1.5" fill="url(#rubber)"/>
+  <path d="M651.6 691h4.8m-4.8 1.6h4.8" stroke="#211411" stroke-width=".7"/>
+  <rect x="647.8" y="678" width="12.4" height="12.8" rx="4.6" fill="#211714"/>
+  <rect x="647.6" y="678.2" width="11.5" height="11.4" rx="4.5" fill="url(#rubber)"/>
+  <path d="M649 682Q650 679 653 679" fill="none" stroke="#b78c68" stroke-width=".7"/>
+</svg>

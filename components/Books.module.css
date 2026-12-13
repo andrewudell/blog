@@ -23,7 +23,6 @@
 .cover {
   position: relative;
   height: min(40cqw, clamp(145px, 47svh - 234px, 235px));
-  aspect-ratio: var(--ratio);
   transform: perspective(900px) rotateY(-5deg) rotate(var(--angle));
   box-shadow:
     0 2px 3px #321c0f33,
@@ -31,20 +30,19 @@
     6px 14px 18px #37190614;
 }
 .books li:nth-child(1) {
-  --ratio: 920/1115;
   --angle: -2deg;
 }
 .books li:nth-child(2) {
-  --ratio: 620/951;
   --angle: 1deg;
 }
 .books li:nth-child(3) {
-  --ratio: 450/320;
   --angle: 1.5deg;
 }
 .books li:nth-child(4) {
-  --ratio: 350/475;
   --angle: -1deg;
+}
+.books li:nth-child(5) {
+  --angle: 1.4deg;
 }
 .books li:nth-child(3) .cover {
   height: min(28cqw, clamp(100px, 33svh - 164px, 164px));
@@ -93,5 +91,36 @@
 @media (max-width: 760px) {
   .books li span {
     min-height: 2.64em;
+  }
+}
+
+/* Give the landscape jacket the extra space in the lower row. */
+@media (min-width: 660px) {
+  .books {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.5%;
+  }
+  .books li {
+    grid-column: span 6;
+  }
+  .books li:nth-child(3) {
+    grid-column: span 5;
+  }
+  .books li:nth-child(3) .cover {
+    height: min(26cqw, clamp(96px, 31svh - 155px, 154px));
+  }
+  .books li:nth-child(4) {
+    grid-column: span 4;
+  }
+  .books li:nth-child(5) {
+    grid-column: span 3;
+  }
+  .books li:nth-child(n + 4) .cover {
+    max-height: 35cqw;
+  }
+}
+@media (max-width: 659px) {
+  .books li:last-child {
+    grid-column: 1 / -1;
   }
 }

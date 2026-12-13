@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 90" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="acrylic" x2="0" y2="1">
+      <stop stop-color="#171514"/><stop offset=".08" stop-color="#fffef4"/>
+      <stop offset=".18" stop-color="#a99785"/><stop offset=".3" stop-color="#221a16"/>
+      <stop offset=".77" stop-color="#3c3024"/><stop offset=".87" stop-color="#bfa791"/>
+      <stop offset=".96" stop-color="#27170d"/>
+    </linearGradient>
+    <linearGradient id="glint" x2="1" y2=".08">
+      <stop stop-color="#fff6ce" stop-opacity=".32"/><stop offset=".24" stop-color="#fffbe2" stop-opacity=".1"/>
+      <stop offset=".25" stop-color="#fff8df" stop-opacity=".4"/><stop offset=".34" stop-color="white" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#26160b" stop-opacity=".55"/>
+    </linearGradient>
+    <g id="case">
+      <path d="M1 7L11-3H265L259 7Z" fill="#675749" stroke="#f5daba"/>
+      <path d="M259 7L265-3V20L259 29Z" fill="#362c23" stroke="#231c12"/>
+      <rect x="1" y="7" width="258" height="22" rx="2" fill="url(#acrylic)" stroke="#22170d"/>
+      <rect x="11" y="11" width="233" height="13" rx="1" fill="currentColor"/>
+      <path d="M7 10V25M247 10V25M253 10V25" stroke="#e7d1b3" stroke-width="2"/>
+      <rect x="1" y="7" width="258" height="21" rx="2" fill="url(#glint)"/>
+    </g>
+  </defs>
+  <use href="#case" x="1" y="60" color="#791c12"/>
+  <text x="126" y="82" font-family="Georgia,serif" font-size="11.8" font-weight="bold" text-anchor="middle" letter-spacing="1.1" fill="#ffe2ac">AGE OF EMPIRES II</text>
+  <use href="#case" x="9" y="36" color="#283f46"/>
+  <use href="#case" x="3" y="12" color="#d5c3a3"/>
+  <path d="M6 18L21 3H273L262 18Z" fill="#aba396" stroke="#faeacc"/>
+  <ellipse cx="143" cy="11" rx="99" ry="6" fill="#efe4cd"/>
+  <ellipse cx="143" cy="11" rx="17" ry="2.4" fill="#5e5145"/>
+  <path d="M21 4H271M8 18H262" stroke="#ffebc1" stroke-width="2"/>
+</svg>

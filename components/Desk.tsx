@@ -33,12 +33,19 @@ const objects: [string, string, number, number, number, number][] = [
   ['Guestbook', '/guestbook', 64.6, 48.5, 9.8, 3.4],
   ['Contact', '/contact', 45.4, 56.9, 7.2, 2.9],
   ['Places', '/places', 59.2, 56.1, 12.7, 3.9],
-  ['Books', '/books', 21.95, 18.2, 4.35, 8.2],
+  ['Books', '/books', 26.57, 18.79, 5.41, 7.65],
   ['Guitar', '/projects#guitar', 90.9, 4.4, 8.1, 41.5],
-  ['Surfboard', '/projects#surfboard', 81.1, 20.4, 9.3, 55.5],
+  ['Surfboard', '/projects#surfboard', 81.1, 12.07, 9.3, 63.83],
 ];
 
 const exhibits = {
+  disc: {
+    label: 'Age of Empires II: Definitive Edition',
+    src: '/books/age-of-empires.svg',
+    alt: 'A burgundy and gold CD-ROM with a silver rim inside a clear jewel case.',
+    width: 560,
+    height: 490,
+  },
   leaves: {
     label: 'Multi Color Leaves V',
     src: '/leaves.jpg',
@@ -231,21 +238,14 @@ export default function Desk({ covered }: { covered: boolean }) {
         and Thrive Capital.
       </div>
       <div ref={scene} className={closeUp ? 'scene approach' : 'scene'}>
-        <div className="room-light">
-          <Image
-            src="/desk.webp"
-            alt="A walnut desk with a miniature cabin, a jar of honey on the windowsill, a sculpture on the bookshelf, two framed works and a black wall sculpture, a chartreuse mug on green felt beside the mouse, a wall-mounted guitar and a surfboard."
-            fill
-            priority
-            unoptimized
-          />
-          <Image
-            src="/evening.webp"
-            alt=""
-            fill
-            unoptimized
-            className="night"
-          />
+        <div
+          className="room-light"
+          role="img"
+          aria-label="A walnut desk and chair on a blue and cream rug. A paper lamp, a shelf of books and CDs, three artworks, a guitar and a surfboard surround the desk."
+        >
+          <div className="night" />
+          <div aria-hidden="true" className="shelf-wall" />
+          <div className="board-tip" aria-hidden="true" />
           <div
             aria-hidden="true"
             className="bulb akari"
@@ -257,7 +257,6 @@ export default function Desk({ covered }: { covered: boolean }) {
             data-lit={lighting.isOn('pendant')}
           />
         </div>
-        <div aria-hidden="true" className="shelf-wall" />
         <RoomLife animate={motion && !closeUp} daytime={!dim} />
         <Kart />
         <Cabin />
@@ -306,7 +305,7 @@ export default function Desk({ covered }: { covered: boolean }) {
                 className="bindings"
                 aria-hidden="true"
                 alt=""
-                src="/books/bindings.svg"
+                src="/books/shelf.webp"
                 fill
                 unoptimized
               />
@@ -322,6 +321,18 @@ export default function Desk({ covered }: { covered: boolean }) {
             aria-haspopup="dialog"
             onClick={() => setExhibit(id)}
           >
+            {id === 'sculpture' && (
+              <i className="wood-study" aria-hidden="true" />
+            )}
+            {id === 'disc' && (
+              <Image
+                src="/books/stack.svg"
+                alt=""
+                className="jewel-case"
+                fill
+                unoptimized
+              />
+            )}
             {['kelly', 'nevelson', 'leaves'].includes(id) && (
               <i aria-hidden="true" className="artwork" />
             )}

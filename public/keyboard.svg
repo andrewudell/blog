@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 36" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="apron" x2="0" y2="1">
+      <stop stop-color="#ffe1b6"/><stop offset=".19" stop-color="#f9c28f"/>
+      <stop offset=".25" stop-color="#a56b43"/><stop offset=".48" stop-color="#c78b59"/>
+      <stop offset=".84" stop-color="#9d592f"/><stop offset="1" stop-color="#683418"/>
+    </linearGradient>
+    <linearGradient id="deck" x2="0" y2="1">
+      <stop stop-color="#cc8e5b"/><stop offset=".65" stop-color="#f3b475"/>
+      <stop offset="1" stop-color="#ffe4c0"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#fff7db"/><stop offset=".025" stop-color="#ffdfa4" stop-opacity=".16"/>
+      <stop offset=".3" stop-color="#74390e" stop-opacity=".23"/>
+      <stop offset=".58" stop-color="#ffe4b4" stop-opacity=".24"/>
+      <stop offset=".86" stop-color="#803c0f" stop-opacity=".24"/>
+      <stop offset=".99" stop-color="#b77c4c" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#663213"/>
+    </linearGradient>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#ffedca"/><stop offset=".25" stop-color="#f3c693"/>
+      <stop offset=".55" stop-color="#ffe1bd"/><stop offset=".58" stop-color="#dcac7e"/>
+      <stop offset=".76" stop-color="#b67e53"/><stop offset="1" stop-color="#845129"/>
+    </linearGradient>
+    <linearGradient id="petrol" x2="0" y2="1">
+      <stop stop-color="#668686"/><stop offset=".25" stop-color="#1c5361"/>
+      <stop offset=".55" stop-color="#376f7d"/><stop offset=".58" stop-color="#194653"/>
+      <stop offset=".76" stop-color="#0d3441"/><stop offset="1" stop-color="#061924"/>
+    </linearGradient>
+    <linearGradient id="facet">
+      <stop stop-color="#ffe4b7" stop-opacity=".65"/>
+      <stop offset=".12" stop-color="#fff6cf" stop-opacity=".15"/>
+      <stop offset=".68" stop-color="#743d1d" stop-opacity="0"/>
+      <stop offset=".9" stop-color="#542804" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#1e0d05" stop-opacity=".57"/>
+    </linearGradient>
+    <linearGradient id="light" x2="1" y2=".12">
+      <stop stop-color="#ffddad" stop-opacity=".13"/>
+      <stop offset=".36" stop-color="#ffdebf" stop-opacity=".02"/>
+      <stop offset=".67" stop-color="#ffcc90" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#1f0e0b" stop-opacity=".19"/>
+    </linearGradient>
+    <path id="cap" d="M.47 5.4 1.08 1.34Q1.27.16 2.37.16H9.6Q10.75.16 10.92 1.34L11.53 5.4Q11.61 6 10.86 6H1.14Q.39 6 .47 5.4Z"/>
+    <g id="key">
+      <use href="#cap" stroke="#1a110b" stroke-width=".28"/>
+      <use href="#cap" fill="url(#facet)"/>
+      <path d="M1.67 1.15Q1.81.49 2.77.49H9.32M1.24 3.14Q6 3.53 10.77 3.14" fill="none" stroke="#fff4e0" stroke-width=".38" stroke-opacity=".41"/>
+    </g>
+    <g id="four">
+      <use href="#key"/><use href="#key" x="12"/><use href="#key" x="24"/><use href="#key" x="36"/>
+    </g>
+    <g id="twelve">
+      <use href="#four"/><use href="#four" x="48"/><use href="#four" x="96"/>
+    </g>
+    <g id="modifiers">
+      <use href="#key"/><use href="#key" x="12"/><use href="#key" x="24"/>
+    </g>
+    <path id="edge" d="M3 23.4Q3.1 22.95 4.3 22.9H197.7Q199 22.95 199.15 23.5L198.7 28.8Q198.55 30.3 196.9 30.3H5.35Q3.45 30.3 3.36 28.65Z"/>
+  </defs>
+  <!-- Shallow wrist-facing edge and the recessed switch plate. -->
+  <path d="M3.4 25H198.8L198.2 31Q198.1 33 195.8 33H6Q3.8 33 3.7 31Z" fill="#2a1209"/>
+  <use href="#edge" fill="url(#apron)"/>
+  <use href="#edge" fill="url(#rim)"/>
+  <path d="M8.6 8.5H193.4Q194.2 8.5 194.45 9.5L199.05 23.1Q199.3 24.5 197.5 24.5H4.4Q2.5 24.5 2.8 23.2L7.2 9.3Q7.5 8.5 8.6 8.5Z" fill="url(#deck)"/>
+  <path d="M10.8 1.8H191.2L196 22.37H6Z" fill="#211612"/>
+  <!-- 15 units per row. The key pitch increases slightly toward the viewer. -->
+  <g fill="url(#cream)">
+    <g transform="translate(11 1.4)">
+      <use href="#key" fill="url(#petrol)"/>
+      <use href="#twelve" x="12"/>
+      <use href="#key" transform="translate(156) scale(2 1)" fill="url(#petrol)"/>
+    </g>
+    <g transform="translate(10.25 4.54) scale(1.00833 1)">
+      <use href="#key" transform="scale(1.5 1)" fill="url(#petrol)"/>
+      <use href="#twelve" x="18"/>
+      <use href="#key" transform="translate(162) scale(1.5 1)" fill="url(#petrol)"/>
+    </g>
+    <g transform="translate(9.5 7.94) scale(1.01667 1.02)">
+      <use href="#key" transform="scale(1.75 1)" fill="url(#petrol)"/>
+      <use href="#four" x="21"/><use href="#four" x="69"/><use href="#modifiers" x="117"/>
+      <use href="#key" transform="translate(153) scale(2.25 1)" fill="url(#petrol)"/>
+    </g>
+    <g transform="translate(8.75 11.5) scale(1.025 1.035)">
+      <use href="#key" transform="scale(2.25 1)" fill="url(#petrol)"/>
+      <use href="#four" x="27"/><use href="#four" x="75"/><use href="#key" x="123"/><use href="#key" x="135"/>
+      <use href="#key" transform="translate(147) scale(2.75 1)" fill="url(#petrol)"/>
+    </g>
+    <g transform="translate(8 15.27) scale(1.03333 1.07)">
+      <use href="#modifiers" transform="scale(1.25 1)" fill="url(#petrol)"/>
+      <path d="M45.5 5.4 46 1.5Q46.2.2 47.5.2H117.5Q118.8.2 119 1.5L119.5 5.4Q119.5 6 118.8 6H46.2Q45.5 6 45.5 5.4Z"/>
+      <path d="M46.3 3.17H118.6M46.35 5.67 46.64 1.62Q46.83.7 47.86.7H117" fill="none" stroke="#fff0cd" stroke-width=".48" stroke-opacity=".57"/>
+      <use href="#four" transform="translate(120) scale(1.25 1)" fill="url(#petrol)"/>
+    </g>
+  </g>
+  <path d="M10.8 1.8H191.2L196 22H6Z" fill="url(#light)"/>
+  <path d="M3.5 28.45H198.8L198.5 29.4H3.5Z" fill="#4a2112" opacity=".35"/>
+  <path d="M4.15 28.29H197.2" fill="none" stroke="#ffce9a" stroke-width=".32" opacity=".48"/>
+  <path d="M7.7 9.4 3.33 22.7Q3.3 24 4.5 24H197" fill="none" stroke="#fff1ca" stroke-width=".72" stroke-linecap="round"/>
+</svg>

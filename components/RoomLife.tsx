@@ -14,7 +14,7 @@ export function Cabin() {
   return (
     <div className="miniature" aria-hidden="true">
       <Image src="/cabin.webp" alt="" width={1752} height={897} unoptimized />
-      <svg viewBox="0 0 1752 897" fill="#ffce62">
+      <svg viewBox="0 0 1752 897" fill="#ffb75e">
         <path d="M95 186L235 203V476L95 437ZM316 209L441 197V483L316 505ZM524 241L631 231V416L524 451Z" />
         <path
           d="M105 243L224 260M160 195V457M373 205V496M316 273L441 263M316 439L441 425"
@@ -185,17 +185,22 @@ export function RoomLife({
   return (
     <div aria-hidden="true" className="life">
       <Branches />
+      <div className="shelf-glow" />
+      <div className="monitor-power" />
       <div className="sun">
         <i className="dapple wall" />
         <i className="dapple wood" />
       </div>
+      <div className="keyboard" />
+      <div className="journals" />
       <div className="saver">
         <i />
-        <i />
       </div>
+      <div className="hardware" />
       <div className="glint lacquer" />
       <div className="glint grain" />
       <div className="coffee">
+        <div className="cup" />
         <div className="glint glaze" />
         <svg className="coaster" viewBox="0 0 76 19">
           <defs>

@@ -16,6 +16,7 @@ const places = [
     note: 'I grew up on the Upper West Side and now live in Carroll Gardens.',
     x: 828,
     y: 214,
+    side: 'south',
   },
   {
     name: 'San Francisco',
@@ -28,7 +29,16 @@ const places = [
     note: 'In high school, I spent a semester at the Mountain School in Vershire, Vermont. It was a formative experience for me, academically and socially!',
     x: 836,
     y: 147,
+    side: 'north',
     url: 'https://www.mountainschool.org/',
+  },
+  {
+    name: 'Williams College',
+    note: 'I went to college in Williamstown, Massachusetts, where I studied computational social science.',
+    x: 830.3,
+    y: 173.3,
+    side: 'west',
+    url: 'https://www.williams.edu/',
   },
 ];
 
@@ -43,15 +53,16 @@ export default function Places() {
           dangerouslySetInnerHTML={{ __html: atlas }}
         />
         <ol>
-          {places.map(({ name, note, x, y, url }, i) => {
+          {places.map(({ name, note, x, y, side, url }, i) => {
             const title = (
               <>
                 <span
                   aria-hidden="true"
-                  className={styles.pin}
+                  className={styles.marker}
+                  data-side={side}
                   style={{ left: x / 10 + '%', top: y / 10 + 'cqw' }}
                 >
-                  {i + 1}
+                  <span className={styles.pin}>{i + 1}</span>
                 </span>
                 <span className={styles.index} aria-hidden="true">
                   {i + 1}

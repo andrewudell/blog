@@ -112,10 +112,12 @@ body {
   height: 12.63%;
 }
 .honey {
-  left: 6.6%;
-  top: 50%;
-  width: 4.4%;
-  height: 7.4%;
+  /* Center a comfortable tap target on the jar beside the journals. */
+  left: 75.6313%;
+  top: 54.6324%;
+  width: max(24px, 2.9%);
+  height: max(24px, 5.25%);
+  translate: -50% -50%;
 }
 .object:focus-visible {
   outline: 2px solid #fffbe5;

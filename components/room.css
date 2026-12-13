@@ -211,8 +211,7 @@
    silhouettes in their own coordinates, independent of the hit areas. */
 @media (hover: hover) and (pointer: fine) {
   .scene:not(.approach) .object:hover,
-  .scene:not(.approach):has(.cabin:hover) .miniature,
-  .scene:not(.approach):has([href='/projects#gocart']:hover) .kart {
+  .scene:not(.approach):has(.cabin:hover) .miniature {
     --light-up: 0.62;
   }
 }
@@ -328,8 +327,27 @@
 .object[href='/investments'] {
   --shape: polygon(0 0, 100% 0, 100% 84%, 10% 84%, 0 34%);
 }
-.object.honey {
-  --shape: inset(16% 25% 9% 25% round 0.45cqw);
+.object.honey::after {
+  /* Only brighten the silhouette, even when the touch area is larger. */
+  margin: auto;
+  width: 1.5152cqw;
+  height: 2.077cqw;
+  --shape: polygon(
+    6% 1%,
+    94% 1%,
+    94% 13%,
+    90% 14%,
+    89% 22%,
+    99% 25%,
+    99% 94%,
+    81% 99%,
+    19% 99%,
+    1% 94%,
+    1% 25%,
+    11% 22%,
+    10% 14%,
+    6% 13%
+  );
 }
 .object.lamp {
   --shape: polygon(2% 1%, 98% 1%, 86% 48%, 96% 87%, 5% 86%, 13% 48%);
@@ -651,14 +669,12 @@
   left: 25.45%;
   top: 52.4%;
 }
-.miniature img,
-.kart img {
+.miniature img {
   width: 100%;
   filter: brightness(calc(0.93 - var(--dark) * 0.32))
     drop-shadow(0.08cqw 0.16cqw 0.09cqw #36150090);
 }
-.miniature::before,
-.kart::before {
+.miniature::before {
   content: '';
   position: absolute;
   inset: 69% -1% -4% 3%;
@@ -683,30 +699,72 @@
 .gallery-cabin img {
   filter: drop-shadow(3px 6px 4px #371f1038);
 }
+/* The link stays put as the go-cart rolls towards the viewer. */
+.object[href='/projects#gocart'] {
+  z-index: 1;
+  pointer-events: none;
+}
+.object[href='/projects#gocart']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  clip-path: polygon(
+    0 56%,
+    15% 52%,
+    39% 35%,
+    39% 23%,
+    44% 16%,
+    55% 16%,
+    58% 0,
+    95% 0,
+    100% 37%,
+    100% 66%,
+    86% 66%,
+    69% 80%,
+    68% 100%,
+    0 100%
+  );
+}
 .kart {
-  width: 5.55%;
-  top: 52%;
-  left: 72.42%;
+  inset: 0;
   transition:
     filter 180ms ease-out,
     transform 0.75s cubic-bezier(0.25, 0.75, 0.37, 1);
 }
+.kart::before,
+.kart::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
 .kart::before {
-  inset: 64% 0 -7%;
-  rotate: -6deg;
+  background: radial-gradient(
+    ellipse 62% 24% at 50% 50%,
+    #180807ec 23%,
+    transparent 82%
+  );
+  transform: translate(1%, 28%) rotate(-11deg);
+}
+.kart::after {
   background:
-    radial-gradient(ellipse 13% 16% at 54% 80%, #170903f5, transparent),
-    radial-gradient(ellipse 14% 21% at 15% 38%, #170903d1, transparent),
-    radial-gradient(ellipse 14% 18% at 87% 30%, #170903ed, transparent),
-    radial-gradient(ellipse, #180906de 23%, transparent 71%);
+    radial-gradient(ellipse 38% 7% at 34% 91%, #11080399, transparent),
+    radial-gradient(ellipse 10% 4.7% at 6% 87%, #160600e8, transparent),
+    radial-gradient(ellipse 12% 4.5% at 62% 97%, #140705fa, transparent),
+    radial-gradient(ellipse 9% 4% at 94% 62%, #160900eb, transparent);
+  z-index: -1;
 }
 .kart img {
-  filter: brightness(calc(0.96 - var(--dark) * 0.16))
-    drop-shadow(0 0.13cqw 0.08cqw #16060080);
+  width: 100%;
+  filter: brightness(
+      calc(0.89 - var(--dark) * 0.44 + var(--ceiling-light, 0) * 0.1)
+    )
+    saturate(calc(0.97 - var(--dark) * 0.17))
+    drop-shadow(0.03cqw 0.13cqw 0.08cqw #16060070);
 }
 @media (hover: hover) and (pointer: fine) {
-  .scene:has([href='/projects#gocart']:hover) .kart {
-    transform: translate(-6%, 10%);
+  .object:hover .kart {
+    transform: translate(-3.6%, 5.9%);
     transition-timing-function: cubic-bezier(0.2, 0.6, 0.28, 1);
   }
 }
@@ -1041,7 +1099,7 @@
 }
 .flight {
   offset-path: path(
-    'M86 368 C118 326 166 394 190 378 S230 401 220 414 C198 440 168 415 152 451 S128 475 139 502 Q146 497 140 504 Q134 501 142 504 C169 478 155 454 187 448 S230 388 210 383 C185 374 157 428 130 391 Q108 372 86 377'
+    'M86 368 C118 326 166 394 190 378 S230 401 220 414 C198 440 168 415 152 451 C128 475 103 447 127 431 C150 415 161 454 187 448 S230 388 210 383 C185 374 157 428 130 391 Q108 372 86 377'
   );
   offset-rotate: 0deg;
   offset-anchor: 0px 0px;
@@ -1392,7 +1450,7 @@
   transition: none !important;
 }
 .room.still .scene.approach,
-.room.still .scene:has([href='/projects#gocart']:hover) .kart {
+.room.still .object:hover .kart {
   transform: none;
 }
 .room.still ~ .reading .letter-pocket,
@@ -1411,7 +1469,7 @@
     transition: none !important;
   }
   .scene.approach,
-  .scene:has([href='/projects#gocart']:hover) .kart {
+  .object:hover .kart {
     transform: none;
   }
   .letter-pocket,

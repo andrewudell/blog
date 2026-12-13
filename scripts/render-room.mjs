@@ -309,6 +309,120 @@ function wool(x, y, night, light, contact, scene, idx, alpha) {
   }
 }
 
+// Clear the old jar and its reflection from both exposures. Sample along
+// the rails of the window so the grain and the light on the sill continue.
+function windowGlass(map) {
+  for (let y = 503; y < 576; y++) {
+    const left = 114,
+      right = 167;
+    for (let x = left; x <= right; x++) {
+      const i = (x + W * y) * 3;
+      const amount =
+        smooth((y - 503) / 5) *
+        smooth((576 - y) / 5) *
+        smooth(Math.min(x - left, right - x) / 7);
+      const u = (x - left) / (right - left);
+      const reach = y < 525 ? 32 : 10;
+      for (let c = 0; c < 3; c++) {
+        const l = (W * y + left - Math.round(reach * u)) * 3 + c;
+        const r = (W * y + right + Math.round(reach * (1 - u))) * 3 + c;
+        const background = mix(map[l], map[r], smooth(u));
+        map[i + c] = Math.round(mix(map[i + c], background, amount));
+      }
+    }
+  }
+}
+
+const honey = { left: 1186, top: 526, width: 24, height: 33 };
+
+// The window casts a short shadow to the right of the jar. A thin amber
+// reflection follows the base on the polished slab.
+function honeyShadow(x, y, night, scene, idx) {
+  const u = x - (honey.left + honey.width / 2);
+  const v = y - (honey.top + honey.height - 1);
+  const shade =
+    0.73 * pool(u, v, 0, 0.25, 13, 2.4) +
+    0.34 * pool(u, v, night ? 6 : 11, 0.9, 16, 5);
+  const glow = (night ? 0.32 : 1) * pool(u, v, 0, 5, 10, 7);
+  for (let c = 0; c < 3; c++) {
+    const value = scene[idx + c] * (1 - shade) + [40, 16, 0][c] * glow;
+    scene[idx + c] = clamp(Math.round(value), 255);
+  }
+}
+
+// Use the actual jar in the Beekeeping close-up as the small room prop.
+// Its outline is in the coordinates of the full gallery image.
+async function honeyJar(night) {
+  const outline =
+    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="230" height="322" viewBox="290 443 230 322">
+    <path d="M303 454 Q303 445 405 445 Q506 445 506 454 V482 L497 486
+    L493 513 Q518 516 518 525 V741 Q518 749 478 760 Q405 764 334 760
+    Q293 749 293 741 V525 Q293 517 316 513 L312 486 L303 483 Z"/></svg>`);
+  const jar = await sharp('public/honey.webp')
+    .extract({ left: 290, top: 443, width: 230, height: 322 })
+    .composite([{ input: outline, blend: 'dest-in' }])
+    .png()
+    .toBuffer();
+  const glass = sharp(jar).resize(
+    Math.round((honey.width * width) / W),
+    Math.round((honey.height * height) / H),
+    { fit: 'fill' },
+  );
+  if (night) glass.linear([0.68, 0.59, 0.65, 1], [1, 1, 5, 0]);
+  return {
+    input: await glass.blur(0.86).png().toBuffer(),
+    left: Math.round((honey.left * width) / W),
+    top: Math.round((honey.top * height) / H),
+  };
+}
+
+const bed = { left: 12, top: 665, width: 290, height: 121 };
+// Blend contact directly into both the walnut and the tufted rug.
+function bedShadow(x, y) {
+  const u = ((x - bed.left) / bed.width - 0.5) * 2,
+    v = (y - bed.top) / bed.height;
+  if (Math.abs(u) > 1.8 || v < -0.25 || v > 1.5) return 1;
+  const seam = 0.975 - 0.083 * sq(u) - 0.19 * u ** 8;
+  const shade =
+    0.48 * pool(u, v, 0.09, 0.88, 1.02, 0.245) +
+    0.36 * pool(u, v, 0, 0.84, 0.88, 0.155);
+  const contact =
+    0.62 *
+    Math.exp(-sq((v - seam) / 0.052)) *
+    smooth((1.04 - Math.abs(u)) / 0.13);
+  const wall =
+    0.31 * pool(u, v, 0.06, 0.43, 0.92, 0.36) * (1 - smooth((y - 737) / 9));
+  return (1 - shade) * (1 - contact) * (1 - wall);
+}
+
+async function ziggy(night) {
+  const w = Math.round((bed.width * width) / W),
+    h = Math.round((bed.height * height) / H);
+  const sprite = sharp('artwork/ziggy.webp').resize(w, h, { fit: 'fill' });
+  // Backlight turns cool in the same direction as the moonlit window.
+  if (night) sprite.linear([0.39, 0.52, 0.86, 1], [4, 5, 9, 0]);
+  else sprite.linear([1.13, 1.01, 0.89, 1], [1, 0, 0, 0]);
+  // The bed is against the back wall. Keep the shade, its fittings and
+  // both pairs of wire legs in front, using the same registration as the floor.
+  const foreground =
+    Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"
+    viewBox="${bed.left} ${bed.top} ${bed.width} ${bed.height}" preserveAspectRatio="none">
+    <path d="M258 656L259 691L259 728L255 731L289 739L345 735L340 654Z"/>
+    <path d="M273 734L285 736L282 745L270 742Z M299 737L299 741L309 742L314 737Z"/>
+    <path d="${occluders.akari}"/>
+  </svg>`);
+  const mask = await sharp(foreground).blur(1.12).png().toBuffer();
+  const input = await sprite
+    .composite([{ input: mask, blend: 'dest-out' }])
+    .png()
+    .toBuffer();
+  return {
+    input,
+    left: Math.round((bed.left * width) / W),
+    top: Math.round((bed.top * height) / H),
+  };
+}
+
 async function render(name) {
   const night = name === 'evening';
   const { data: map, info } = await sharp('artwork/' + name + '.png')
@@ -317,6 +431,7 @@ async function render(name) {
     .toBuffer({ resolveWithObject: true });
   if (info.width !== W || info.height !== H || info.channels !== 3)
     throw Error('Incompatible room projection');
+  windowGlass(map);
   const scene = Buffer.alloc(width * height * 3);
   const stride = W * 3;
   for (let j = 0; j < height; j++) {
@@ -374,7 +489,12 @@ async function render(name) {
       scene[dest] = clamp(Math.round(r + value), 255);
       scene[dest + 1] = clamp(Math.round(g + value * 0.89), 255);
       scene[dest + 2] = clamp(Math.round(blue + value * 0.67), 255);
-      if (y >= 743)
+      if (
+        Math.abs(y - honey.top - honey.height) < 17 &&
+        Math.abs(x - honey.left) < 54
+      )
+        honeyShadow(x, y, night, scene, dest);
+      if (y >= 743) {
         floor(
           x,
           y,
@@ -384,9 +504,20 @@ async function render(name) {
           scene,
           dest,
         );
+      }
+      if (x < bed.left + bed.width * 1.4 && y > bed.top - bed.height * 0.25) {
+        const shade = bedShadow(x, y);
+        for (let c = 0; c < 3; c++)
+          scene[dest + c] = Math.round(scene[dest + c] * shade);
+      }
     }
   }
-  const frame = sharp(scene, { raw });
+  const room = await sharp(scene, { raw })
+    .composite([await honeyJar(night), await ziggy(night)])
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const frame = sharp(room.data, { raw: room.info });
   for (const [size, suffix, quality] of [
     [3840, '-hd', 91],
     [1584, '', 91],

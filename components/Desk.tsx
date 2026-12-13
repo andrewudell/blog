@@ -28,7 +28,7 @@ const pages = [
 const objects: [string, string, number, number, number, number][] = [
   ['About me', '/about', 39.1, 32, 20.6, 17.1],
   ['Blog posts', '/writing', 33.0, 53.35, 7.55, 6.25],
-  ['Go-cart', '/projects#gocart', 72.2, 51.8, 5.6, 6.2],
+  ['Go-cart', '/projects#gocart', 82.35, 69.2, 17.25, 18.4],
   ['Investments', '/investments', 64.4, 51.9, 7.8, 3],
   ['Guestbook', '/guestbook', 64.6, 48.5, 9.8, 3.4],
   ['Contact', '/contact', 45.4, 56.9, 7.2, 2.9],
@@ -82,7 +82,7 @@ const exhibits = {
   honey: {
     label: 'Beekeeping',
     src: '/honey.webp',
-    alt: 'A sunlit jar of honey on a windowsill overlooking a pair of beehives.',
+    alt: 'A faceted glass jar of honey with a gold lid on a sunny windowsill overlooking two beehives.',
     width: 1672,
     height: 941,
     note: 'I’ve been a beekeeper on and off for a decade and I absolutely love it!',
@@ -241,7 +241,7 @@ export default function Desk({ covered }: { covered: boolean }) {
         <div
           className="room-light"
           role="img"
-          aria-label="A walnut desk and chair on a blue and cream rug. A paper lamp, a shelf of books and CDs, three artworks, a guitar and a surfboard surround the desk."
+          aria-label="A walnut desk and chair on a blue and cream rug. A small jar of honey sits beside the journals. Ziggy sleeps with her chin on the rim of a green dog bed under the windowsill. A striped wooden go-cart sits below a guitar on the wall. A paper lamp, books, art and a surfboard surround the desk."
         >
           <div className="night" />
           <div aria-hidden="true" className="shelf-wall" />
@@ -258,7 +258,6 @@ export default function Desk({ covered }: { covered: boolean }) {
           />
         </div>
         <RoomLife animate={motion && !closeUp} daytime={!dim} />
-        <Kart />
         <Cabin />
         {objects.map(([label, url, left, top, width, height]) => (
           <Link
@@ -290,6 +289,7 @@ export default function Desk({ covered }: { covered: boolean }) {
               </b>
             )}
             {url === '/projects#guitar' && <Strings />}
+            {url === '/projects#gocart' && <Kart />}
             {url === '/writing' && (
               <Image
                 className="writing-pad"

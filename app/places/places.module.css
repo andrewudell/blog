@@ -1,11 +1,11 @@
 .atlas {
-  --red: #a23f26;
+  --marker-color: #a23f26;
   position: relative;
   container-type: inline-size;
 }
 .atlas ol {
   display: grid;
-  grid-template-columns: 2fr 3fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   margin-top: 18px;
 }
@@ -39,9 +39,6 @@
     inset 0 0 0 1px #67482340,
     inset 0 0 30px #673f1415;
 }
-.atlas li:last-child {
-  grid-column: 1 / -1;
-}
 .atlas li h2 {
   font-size: 21px;
   color: var(--green);
@@ -70,13 +67,50 @@
   aspect-ratio: 1;
   border-radius: 50%;
   color: white;
-  background: var(--red);
+  background: var(--marker-color);
   font:
     600 13px system-ui,
     sans-serif;
 }
+/* Keep the dots on the projected coordinates and fan the Northeast
+   numbers out so they stay legible even on a narrow phone. */
+.marker {
+  position: absolute;
+  width: 0;
+  height: 1.5px;
+  translate: 0 -50%;
+  background: var(--marker-color);
+  transform-origin: left center;
+  rotate: var(--angle, 0deg);
+}
+.marker[data-side='south'] {
+  --angle: 90deg;
+}
+.marker[data-side='north'] {
+  --angle: -90deg;
+}
+.marker[data-side='west'] {
+  --angle: 180deg;
+}
+.marker[data-side] {
+  width: clamp(18px, 4cqw, 26px);
+}
+.marker[data-side]::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  width: clamp(4px, 0.9cqw, 6px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--marker-color);
+  box-shadow: 0 0 0 1px var(--page);
+}
 .pin {
   position: absolute;
+  left: 100%;
+  top: 50%;
+  rotate: calc(0deg - var(--angle, 0deg));
   width: clamp(16px, 3.6cqw, 24px);
   font-size: clamp(10px, 2.2cqw, 13px);
   translate: -50% -50%;
@@ -84,8 +118,8 @@
     0 0 0 2px var(--page),
     0 3px 5px #61432988;
 }
-.atlas li:is(:hover, :focus-within) :is(.index, .pin) {
-  background: var(--green);
+.atlas li:is(:hover, :focus-within) {
+  --marker-color: var(--green);
 }
 @media (max-width: 680px) {
   .atlas ol {

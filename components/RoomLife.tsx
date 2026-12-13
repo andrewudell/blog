@@ -5,7 +5,7 @@ import { strings } from './useRoom';
 export function Kart() {
   return (
     <div className="kart" aria-hidden="true">
-      <Image src="/kart.webp" width={420} height={280} alt="" unoptimized />
+      <Image src="/kart.webp" width={960} height={640} alt="" unoptimized />
     </div>
   );
 }
